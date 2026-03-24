@@ -1,0 +1,262 @@
+{
+  "last_updated": "2026-03-23T16:58:17.707674",
+  "overall_sentiment": "NEUTRAL",
+  "sentiment_score": 0.15,
+  "urgent_news": true,
+  "trading_enabled": false,
+  "sources": {
+    "twitter": {
+      "sentiment": "POSITIVE",
+      "score": 0.25,
+      "item_count": 4
+    },
+    "reddit": {
+      "sentiment": "NEUTRAL",
+      "score": 0.1,
+      "item_count": 10
+    },
+    "coindesk": {
+      "sentiment": "NEUTRAL",
+      "score": 0.2,
+      "item_count": 5
+    },
+    "cointelegraph": {
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "item_count": 1
+    }
+  },
+  "alerts": [
+    {
+      "type": "URGENT",
+      "message": "Major negative news detected - Trading paused",
+      "timestamp": "2026-03-23T16:58:17.707521"
+    }
+  ],
+  "recent_items": [
+    {
+      "source": "twitter",
+      "text": "Just bought more BTC! Feeling bullish about the next move \ud83d\udcc8",
+      "symbol": "BTC",
+      "sentiment": "POSITIVE",
+      "score": 1.0,
+      "bullish_count": 2,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "twitter",
+      "text": "BTC looking strong today, resistance level broken!",
+      "symbol": "BTC",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "twitter",
+      "text": "Market is consolidating, patience pays off with BTC",
+      "symbol": "BTC",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "twitter",
+      "text": "BTC showing momentum, trend is your friend",
+      "symbol": "BTC",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Daily Crypto Discussion - March 23, 2026 (GMT+0)",
+      "upvotes": 10,
+      "comments": 128,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Hacker Mints $80 Million worth of Fake Stablecoins and Swaps Them For ETH",
+      "upvotes": 260,
+      "comments": 46,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 1,
+      "urgent_detected": true
+    },
+    {
+      "source": "reddit",
+      "title": "Saylor's Strategy buys 1,031 BTC for $76.6 Million \u2013 Total Holdings Reach 762,099 BTC",
+      "upvotes": 197,
+      "comments": 39,
+      "sentiment": "POSITIVE",
+      "score": 1.0,
+      "bullish_count": 2,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Polymarket has opened 'The Situation Room'...",
+      "upvotes": 26,
+      "comments": 2,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Gold, Silver Crash Wipes $2T as Iran Tensions Trigger Market Shock",
+      "upvotes": 12,
+      "comments": 2,
+      "sentiment": "NEGATIVE",
+      "score": -1.0,
+      "bullish_count": 0,
+      "bearish_count": 1,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "How Bitcoin's Path to Quantum-Resistance Could Look",
+      "upvotes": 15,
+      "comments": 8,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Gold Down 22%: Bitcoin Reaction Signals Broader Macro Stress",
+      "upvotes": 103,
+      "comments": 1,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "SEC Submits Critical Proposed Regulation on Cryptocurrencies to the White House",
+      "upvotes": 7,
+      "comments": 0,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 2,
+      "urgent_detected": true
+    },
+    {
+      "source": "reddit",
+      "title": "Strategy Acquires 1,031 BTC and Now Holds 762,099 BTC",
+      "upvotes": 29,
+      "comments": 1,
+      "sentiment": "POSITIVE",
+      "score": 1.0,
+      "bullish_count": 1,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "reddit",
+      "title": "Elon Musk's X Money Beta Just Went Live: Bitcoin on X Moves Closer",
+      "upvotes": 48,
+      "comments": 28,
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "coindesk",
+      "title": "TikTok Is Where Crypto Brands Find Their Next Million Users",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "coindesk",
+      "title": "Bitcoin's wild roller coaster ride leaves leveraged traders with $415 million in liquidations",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "coindesk",
+      "title": "Backpack launches BP token on Solana with 25% airdrop, no insider allocation",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "coindesk",
+      "title": "Tom Lee's Bitmine extends buying streak with $138 million ETH purchase, betting on crypto slump ending",
+      "sentiment": "POSITIVE",
+      "score": 1.0,
+      "bullish_count": 1,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "coindesk",
+      "title": "Strategy returns to 'small' bitcoin purchases, adding $76.6 million in BTC last week",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    },
+    {
+      "source": "cointelegraph",
+      "title": "Latest Crypto & Bitcoin News",
+      "sentiment": "NEUTRAL",
+      "score": 0.0,
+      "bullish_count": 0,
+      "bearish_count": 0,
+      "urgent_count": 0,
+      "urgent_detected": false
+    }
+  ]
+}

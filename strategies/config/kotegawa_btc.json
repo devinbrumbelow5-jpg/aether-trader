@@ -1,0 +1,33 @@
+{
+  "name": "Kotegawa_BTC",
+  "type": "mean_reversion",
+  "symbol": "BTC",
+  "timeframe": "1d",
+  "parameters": {
+    "ma_period": 25,
+    "deviation_threshold": 0.2,
+    "ma_type": "sma"
+  },
+  "risk_management": {
+    "risk_per_trade": 0.02,
+    "stop_loss_atr_multiplier": 1.5,
+    "take_profit_ma_touch": true
+  },
+  "entry_conditions": [
+    {
+      "type": "mean_reversion",
+      "indicator": "sma_25",
+      "deviation_threshold": 0.2,
+      "direction": "below"
+    }
+  ],
+  "exit_conditions": [
+    {
+      "type": "mean_reversion",
+      "indicator": "sma_25",
+      "deviation_threshold": 0.05,
+      "direction": "above"
+    }
+  ],
+  "description": "Mean reversion strategy: buy 20% below 25 MA"
+}

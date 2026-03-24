@@ -1,0 +1,22 @@
+======================================================================
+5-MINUTE TRADING REPORT - 21:33:25
+======================================================================
+
+Total BUY orders: 37
+Total SELL orders: 28
+Total trades: 65
+
+Latest Summary:
+2026-03-22 21:32:16,863 - 📊 MINUTE SUMMARY | Trades: 28 | PnL: $+72.81
+
+Recent Activity (last 10):
+
+Database Check:
+  Total trades in DB: 65
+  BUY ETH @ 2,056.07 PnL: +0.00
+  BUY ETH @ 2,054.66 PnL: +0.00
+  SELL BTC @ 68,131.36 PnL: +3.16
+  SELL ETH @ 2,056.42 PnL: -0.23
+  SELL SOL @ 86.51 PnL: -0.03
+
+======================================================================

@@ -1,0 +1,39 @@
+{
+  "name": "Rotter_BTC",
+  "type": "ma_crossover",
+  "symbol": "BTC",
+  "timeframe": "5m",
+  "parameters": {
+    "fast_period": 10,
+    "slow_period": 20,
+    "ma_type": "ema"
+  },
+  "risk_management": {
+    "risk_per_trade": 0.02,
+    "stop_loss_atr_multiplier": 2.0,
+    "take_profit_risk_reward": 2.0
+  },
+  "entry_conditions": [
+    {
+      "type": "crossover",
+      "fast_indicator": "ema_10",
+      "slow_indicator": "ema_20",
+      "direction": "above"
+    }
+  ],
+  "exit_conditions": [
+    {
+      "type": "crossover",
+      "fast_indicator": "ema_10",
+      "slow_indicator": "ema_20",
+      "direction": "below"
+    },
+    {
+      "type": "stop_loss"
+    },
+    {
+      "type": "take_profit"
+    }
+  ],
+  "description": "EMA Crossover strategy with 10/20 periods"
+}

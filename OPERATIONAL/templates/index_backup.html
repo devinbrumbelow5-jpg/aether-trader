@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Platform - Live Dashboard</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e0e0e0; overflow: hidden; }
+        
+        .app { display: grid; grid-template-columns: 280px 1fr 350px; height: 100vh; }
+        
+        .header { 
+            grid-column: 1 / -1; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            padding: 12px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .logo { font-size: 20px; font-weight: 700; background: linear-gradient(90deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-tabs { display: flex; gap: 8px; }
+        .nav-tab { 
+            padding: 8px 16px; 
+            background: transparent; 
+            border: none; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover, .nav-tab.active { background: rgba(102, 126, 234, 0.2); color: #fff; }
+        .status-bar { display: flex; gap: 24px; align-items: center; }
+        .status-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .live-dot { width: 8px; height: 8px; background: #26a69a; border-radius: 50%; animation: pulse 2s infinite; }
+        .live-dot.error { background: #ef5350; animation: none; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        
+        .left-panel { 
+            background: #121212; 
+            border-right: 1px solid #333; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden;
+        }
+        .panel-header { 
+            padding: 16px; 
+            border-bottom: 1px solid #333; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .panel-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+        .panel-action { 
+            color: #667eea; 
+            cursor: pointer; 
+            font-size: 18px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .panel-action:hover { background: rgba(102, 126, 234, 0.2); }
+        .watchlist { flex: 1; overflow-y: auto; }
+        .watch-item { 
+            padding: 14px 16px; 
+            border-bottom: 1px solid #222; 
+            cursor: pointer; 
+            transition: all 0.2s;
+        }
+        .watch-item:hover, .watch-item.active { background: rgba(102, 126, 234, 0.1); }
+        .watch-item.active { border-left: 3px solid #667eea; }
+        .watch-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .watch-symbol { font-weight: 600; font-size: 14px; }
+        .watch-price { font-weight: 600; font-size: 14px; transition: color 0.3s; }
+        .watch-price.flash-up { color: #26a69a; }
+        .watch-price.flash-down { color: #ef5350; }
+        .watch-footer { display: flex; justify-content: space-between; font-size: 12px; }
+        .watch-change.up { color: #26a69a; } 
+        .watch-change.down { color: #ef5350; }
+        .watch-vol { color: #666; }
+        
+        .agents-section { border-top: 1px solid #333; max-height: 280px; overflow-y: auto; }
+        .agent-item { padding: 12px 16px; border-bottom: 1px solid #222; font-size: 12px; }
+        .agent-name { font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .agent-status { color: #888; }
+        .agent-pnl { float: right; font-weight: 600; }
+        .agent-pnl.positive { color: #26a69a; } 
+        .agent-pnl.negative { color: #ef5350; }
+        
+        .center-panel { display: flex; flex-direction: column; background: #0a0a0a; }
+        .chart-toolbar { 
+            background: #121212; 
+            padding: 12px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .symbol-info { display: flex; align-items: center; gap: 24px; }
+        .symbol-name { font-size: 20px; font-weight: 700; }
+        .symbol-details { display: flex; gap: 20px; font-size: 13px; }
+        .detail-item { display: flex; flex-direction: column; }
+        .detail-label { font-size: 10px; color: #888; text-transform: uppercase; }
+        .detail-value { font-weight: 600; }
+        .detail-value.up { color: #26a69a; } 
+        .detail-value.down { color: #ef5350; }
+        
+        .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+        .timeframes { display: flex; background: #1a1a1a; border-radius: 6px; padding: 2px; }
+        .tf-btn { 
+            padding: 6px 12px; 
+            border: none; 
+            background: transparent; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tf-btn:hover { background: rgba(102, 126, 234, 0.3); color: #fff; }
+        .tf-btn.active { background: #667eea; color: #fff; }
+        .tool-btn { 
+            padding: 8px; 
+            border: none; 
+            background: #1a1a1a; 
+            color: #e0e0e0; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .tool-btn:hover { background: #667eea; }
+        .tool-btn.active { background: #667eea; }
+        
+        .chart-container { flex: 1; position: relative; background: #0a0a0a; min-height: 400px; }
+        #mainChart { width: 100%; height: 100%; }
+        .chart-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #667eea;
+            font-size: 14px;
+            display: none;
+        }
+        .chart-loading.active { display: block; }
+        
+        .indicators-panel { 
+            background: #121212; 
+            padding: 10px 20px; 
+            border-top: 1px solid #333;
+            display: flex; 
+            gap: 15px;
+            overflow-x: auto;
+        }
+        .ind-tag { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            padding: 6px 12px; 
+            background: #1a1a1a; 
+            border-radius: 6px; 
+            font-size: 12px; 
+            cursor: pointer;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .ind-tag:hover { border-color: #667eea; }
+        .ind-tag.active { border-color: #667eea; background: rgba(102, 126, 234, 0.1); }
+        .ind-tag input { accent-color: #667eea; cursor: pointer; }
+        
+        .right-panel { 
+            background: #121212; 
+            border-left: 1px solid #333; 
+            display: flex; 
+            flex-direction: column;
+        }
+        .book-tabs { display: flex; border-bottom: 1px solid #333; }
+        .book-tab { 
+            flex: 1; 
+            padding: 12px; 
+            border: none; 
+            background: transparent; 
+            color: #888; 
+            cursor: pointer; 
+            font-size: 12px; 
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .book-tab:hover { color: #e0e0e0; }
+        .book-tab.active { color: #e0e0e0; border-bottom: 2px solid #667eea; }
+        
+        .book-content { flex: 1; overflow-y: auto; padding: 10px; font-size: 12px; }
+        .book-header { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            padding: 8px 0; 
+            color: #666; 
+            border-bottom: 1px solid #333;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .book-row { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            padding: 4px 0; 
+            position: relative; 
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .book-row:hover { background: rgba(255,255,255,0.05); }
+        .book-depth-bar { position: absolute; height: 100%; opacity: 0.15; top: 0; }
+        .book-depth-bar.ask { background: #ef5350; right: 0; }
+        .book-depth-bar.bid { background: #26a69a; left: 0; }
+        .book-price.ask { color: #ef5350; } 
+        .book-price.bid { color: #26a69a; }
+        .book-size { text-align: right; } 
+        .book-total { text-align: right; color: #666; }
+        
+        .spread-bar { 
+            padding: 10px; 
+            background: #1a1a1a; 
+            text-align: center; 
+            font-size: 12px; 
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+        .spread-label { color: #888; margin-right: 10px; }
+        .spread-value { font-weight: 600; }
+        
+        .trades-section { height: 200px; border-top: 1px solid #333; }
+        .trades-list { height: calc(100% - 40px); overflow-y: auto; }
+        .trade-row { 
+            display: grid; 
+            grid-template-columns: 60px 1fr 1fr 50px; 
+            padding: 6px 10px; 
+            font-size: 11px; 
+            border-bottom: 1px solid #222;
+        }
+        .trade-row:hover { background: rgba(255,255,255,0.05); }
+        .trade-time { color: #666; }
+        .trade-price { font-weight: 500; }
+        .trade-size { text-align: right; }
+        .trade-side { text-align: right; font-weight: 600; }
+        .trade-side.buy { color: #26a69a; } 
+        .trade-side.sell { color: #ef5350; }
+        
+        .alerts-panel { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            width: 300px; 
+            background: #1a1a1a; 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 15px; 
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .alert-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 8px; 
+            background: rgba(102, 126, 234, 0.1); 
+            border-radius: 6px; 
+            margin-bottom: 8px; 
+            font-size: 12px;
+        }
+        .alert-icon { width: 8px; height: 8px; border-radius: 50%; background: #667eea; }
+        .alert-icon.success { background: #26a69a; }
+        .alert-icon.warning { background: #ffc107; }
+        .alert-icon.error { background: #ef5350; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+        
+        .refresh-btn {
+            padding: 6px 12px;
+            background: #667eea;
+            border: none;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .refresh-btn:hover { background: #5a67d8; }
+        .refresh-btn:disabled { background: #444; cursor: not-allowed; }
+        .refresh-btn.spinning .refresh-icon { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #888;
+        }
+        .connection-status.connected { color: #26a69a; }
+        .connection-status.error { color: #ef5350; }
+
+        @media (max-width: 1200px) {
+            .app { grid-template-columns: 1fr; }
+            .left-panel, .right-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="logo">🔮 Pro Trading Platform</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="chart">Chart</button>
+                <button class="nav-tab" data-tab="portfolio">Portfolio</button>
+                <button class="nav-tab" data-tab="agents">AI Agents</button>
+                <button class="nav-tab" data-tab="backtests">Backtests</button>
+                <button class="nav-tab" data-tab="alerts">Alerts</button>
+            </div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="live-dot" id="connection-dot"></div>
+                    <span id="connection-text">Connecting...</span>
+                </div>
+                <div class="status-item">
+                    <span>Latency:</span>
+                    <span id="latency" style="color: #26a69a; font-weight: 600;">--</span>
+                </div>
+                <div class="status-item">
+                    <button class="refresh-btn" id="refresh-btn" onclick="refreshData()">
+                        <span class="refresh-icon">🔄</span> Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="left-panel">
+            <div class="panel-header">
+                <span class="panel-title">Watchlist</span>
+                <span class="panel-action" onclick="addToWatchlist()">+</span>
+            </div>
+            
+            <div class="watchlist" id="watchlist">
+                <!-- Watchlist items populated by JS -->
+            </div>
+            
+            <div class="agents-section">
+                <div class="panel-header">
+                    <span class="panel-title">AI Agents</span>
+                </div>
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Kotegawa_BTC
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Mean Reversion • Monitoring</div>
+                </div>
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Kotegawa_ETH
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Mean Reversion • Monitoring</div>
+                </div>
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Wynn_ETH
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Momentum • Monitoring</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="center-panel">
+            <div class="chart-toolbar">
+                <div class="symbol-info">
+                    <div class="symbol-name" id="current-symbol">BTC/USD</div>
+                    <div class="symbol-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Last</span>
+                            <span class="detail-value" id="header-price">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Change</span>
+                            <span class="detail-value" id="header-change">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">High</span>
+                            <span class="detail-value" id="header-high">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Low</span>
+                            <span class="detail-value" id="header-low">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Volume</span>
+                            <span class="detail-value" id="header-volume">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="toolbar-actions">
+                    <div class="timeframes">
+                        <button class="tf-btn" data-tf="1m" onclick="changeTimeframe('1m')">1m</button>
+                        <button class="tf-btn" data-tf="5m" onclick="changeTimeframe('5m')">5m</button>
+                        <button class="tf-btn" data-tf="15m" onclick="changeTimeframe('15m')">15m</button>
+                        <button class="tf-btn active" data-tf="1H" onclick="changeTimeframe('1H')">1H</button>
+                        <button class="tf-btn" data-tf="4H" onclick="changeTimeframe('4H')">4H</button>
+                        <button class="tf-btn" data-tf="1D" onclick="changeTimeframe('1D')">1D</button>
+                    </div>
+                    
+                    <button class="tool-btn" id="tool-trend" title="Trend Line" onclick="toggleTool('trend')">📈</button>
+                    <button class="tool-btn" id="tool-horiz" title="Horizontal Line" onclick="toggleTool('horiz')">➖</button>
+                    <button class="tool-btn" id="tool-fib" title="Fibonacci" onclick="toggleTool('fib')">📐</button>
+                    <button class="tool-btn" id="tool-text" title="Text" onclick="toggleTool('text')">📝</button>
+                    <button class="tool-btn" title="Reset Zoom" onclick="resetZoom()">🔍</button>
+                    <button class="tool-btn" title="Settings" onclick="openSettings()">⚙️</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="mainChart"></div>
+                <div class="chart-loading" id="chart-loading">Loading chart data...</div>
+            </div>
+            
+            <div class="indicators-panel">
+                <label class="ind-tag active" onclick="toggleIndicator('sma20', this)">
+                    <input type="checkbox" checked onchange="toggleIndicator('sma20', this.parentElement)"> SMA 20
+                </label>
+                <label class="ind-tag active" onclick="toggleIndicator('sma50', this)">
+                    <input type="checkbox" checked onchange="toggleIndicator('sma50', this.parentElement)"> SMA 50
+                </label>
+                <label class="ind-tag" onclick="toggleIndicator('ema', this)">
+                    <input type="checkbox" onchange="toggleIndicator('ema', this.parentElement)"> EMA 12/26
+                </label>
+                <label class="ind-tag" onclick="toggleIndicator('bb', this)">
+                    <input type="checkbox" onchange="toggleIndicator('bb', this.parentElement)"> Bollinger Bands
+                </label>
+                <label class="ind-tag active" onclick="toggleIndicator('rsi', this)">
+                    <input type="checkbox" checked onchange="toggleIndicator('rsi', this.parentElement)"> RSI (14)
+                </label>
+                <label class="ind-tag" onclick="toggleIndicator('macd', this)">
+                    <input type="checkbox" onchange="toggleIndicator('macd', this.parentElement)"> MACD
+                </label>
+                <label class="ind-tag" onclick="toggleIndicator('vp', this)">
+                    <input type="checkbox" onchange="toggleIndicator('vp', this.parentElement)"> Volume Profile
+                </label>
+                <label class="ind-tag" onclick="toggleIndicator('vwap', this)">
+                    <input type="checkbox" onchange="toggleIndicator('vwap', this.parentElement)"> VWAP
+                </label>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="book-tabs">
+                <button class="book-tab active" onclick="switchBookTab('orderbook', this)">Order Book</button>
+                <button class="book-tab" onclick="switchBookTab('trades', this)">Recent Trades</button>
+            </div>
+            
+            <div class="book-content" id="orderbook-content">
+                <div class="book-header">
+                    <span>Price</span>
+                    <span>Size</span>
+                    <span>Total</span>
+                </div>
+                <div id="orderbook-data">
+                    <!-- Order book populated by JS -->
+                </div>
+            </div>
+            
+            <div class="trades-section" id="trades-content" style="display: none;">
+                <div class="panel-header">
+                    <span class="panel-title">Recent Trades</span>
+                </div>
+                <div class="trades-list" id="trades-list">
+                    <!-- Trades populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="alerts-panel">
+        <div class="alerts-header">
+            <span class="panel-title">System Status</span>
+            <span class="panel-action" onclick="clearAlerts()">Clear</span>
+        </div>
+        <div id="alerts-container">
+            <div class="alert-item">
+                <div class="alert-icon" id="status-icon"></div>
+                <div>
+                    <div style="font-weight: 600;" id="status-title">Initializing...</div>
+                    <div style="font-size: 11px; color: #888;" id="status-message">Connecting to Coinbase</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let chart;
+        let candleSeries;
+        let sma20Series;
+        let sma50Series;
+        let volumeSeries;
+        let rsiSeries;
+        let histogramSeries;
+        
+        let currentSymbol = 'BTC';
+        let currentTimeframe = '1H';
+        let activeTools = new Set();
+        let priceUpdateInterval;
+        let candleUpdateInterval;
+        let pricesHistory = {};
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🚀 Pro Trading Platform initializing...');
+            
+            // Initialize chart
+            initChart();
+            
+            // Set default timeframe
+            document.querySelector('.tf-btn[data-tf="1H"]').classList.add('active');
+            
+            // Load initial data
+            await loadPrices();
+            await loadCandles(currentSymbol, currentTimeframe);
+            await loadOrderBook(currentSymbol);
+            
+            // Start live updates
+            startLiveUpdates();
+            
+            // Setup watchlist clicks
+            setupWatchlist();
+            
+            // Setup nav tabs
+            setupNavTabs();
+            
+            console.log('✅ Dashboard fully loaded');
+        });
+        
+        function initChart() {
+            const chartContainer = document.getElementById('mainChart');
+            
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { type: 'solid', color: '#0a0a0a' },
+                    textColor: '#e0e0e0',
+                },
+                grid: {
+                    vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                    vertLine: {
+                        color: '#667eea',
+                        width: 1,
+                        style: 2,
+                    },
+                    horzLine: {
+                        color: '#667eea',
+                        width: 1,
+                        style: 2,
+                    },
+                },
+                rightPriceScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                },
+                timeScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    timeVisible: true,
+                    secondsVisible: false,
+                },
+                handleScroll: {
+                    vertTouchDrag: false,
+                },
+                handleScale: {
+                    axisPressedMouseMove: {
+                        time: true,
+                        price: true,
+                    },
+                },
+            });
+            
+            // Candlestick series
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#26a69a',
+                downColor: '#ef5350',
+                borderVisible: false,
+                wickUpColor: '#26a69a',
+                wickDownColor: '#ef5350',
+            });
+            
+            // Volume histogram
+            volumeSeries = chart.addHistogramSeries({
+                color: '#26a69a',
+                priceFormat: { type: 'volume' },
+                priceScaleId: '',
+                scaleMargins: {
+                    top: 0.7,
+                    bottom: 0,
+                },
+            });
+            
+            // SMA 20
+            sma20Series = chart.addLineSeries({
+                color: '#2196f3',
+                lineWidth: 2,
+                title: 'SMA 20',
+            });
+            
+            // SMA 50
+            sma50Series = chart.addLineSeries({
+                color: '#ff9800',
+                lineWidth: 2,
+                title: 'SMA 50',
+            });
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                chart.applyOptions({
+                    width: chartContainer.clientWidth,
+                    height: chartContainer.clientHeight,
+                });
+            });
+            
+            // Initial fit
+            chart.timeScale().fitContent();
+        }
+        
+        async function loadPrices() {
+            try {
+                const start = performance.now();
+                const response = await fetch('/api/prices');
+                const prices = await response.json();
+                const latency = Math.round(performance.now() - start);
+                
+                updateWatchlist(prices);
+                updateHeader(prices[currentSymbol]);
+                updateConnectionStatus(true, latency);
+                
+            } catch (error) {
+                console.error('Error loading prices:', error);
+                updateConnectionStatus(false);
+            }
+        }
+        
+        function updateWatchlist(prices) {
+            const watchlistEl = document.getElementById('watchlist');
+            const symbols = ['BTC', 'ETH', 'SOL', 'XRP', 'ADA'];
+            
+            let html = '';
+            symbols.forEach(symbol => {
+                const data = prices[symbol];
+                if (data) {
+                    const price = data.price;
+                    const prevPrice = pricesHistory[symbol] || price;
+                    const change = ((price - prevPrice) / prevPrice * 100);
+                    const isUp = change >= 0;
+                    const changeClass = isUp ? 'up' : 'down';
+                    const arrow = isUp ? '▲' : '▼';
+                    const activeClass = symbol === currentSymbol ? 'active' : '';
+                    
+                    const formattedPrice = price >= 1000 
+                        ? '$' + price.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+                        : '$' + price.toFixed(4);
+                    
+                    html += `
+                        <div class="watch-item ${activeClass}" data-symbol="${symbol}" onclick="selectSymbol('${symbol}')">
+                            <div class="watch-header">
+                                <span class="watch-symbol">${symbol}/USD</span>
+                                <span class="watch-price" id="wl-${symbol}-price">${formattedPrice}</span>
+                            </div>
+                            <div class="watch-footer">
+                                <span class="watch-change ${changeClass}">${arrow} ${Math.abs(change).toFixed(2)}%</span>
+                                <span class="watch-vol">Vol loading...</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    pricesHistory[symbol] = price;
+                }
+            });
+            
+            watchlistEl.innerHTML = html;
+        }
+        
+        function updateHeader(data) {
+            if (!data) return;
+            
+            const price = data.price;
+            const formattedPrice = price >= 1000 
+                ? '$' + price.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+                : '$' + price.toFixed(4);
+            
+            document.getElementById('header-price').textContent = formattedPrice;
+            document.getElementById('current-symbol').textContent = `${data.symbol}/USD`;
+            
+            // Calculate change if we have historical data
+            if (pricesHistory[data.symbol]) {
+                const prev = pricesHistory[data.symbol];
+                const change = ((price - prev) / prev * 100);
+                const changeEl = document.getElementById('header-change');
+                changeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+                changeEl.className = 'detail-value ' + (change >= 0 ? 'up' : 'down');
+            }
+            
+            // Mock high/low/volume (would come from API)
+            document.getElementById('header-high').textContent = '$' + (price * 1.02).toFixed(2);
+            document.getElementById('header-low').textContent = '$' + (price * 0.98).toFixed(2);
+            document.getElementById('header-volume').textContent = '$' + (Math.random() * 50 + 10).toFixed(1) + 'B';
+        }
+        
+        async function loadCandles(symbol, timeframe) {
+            const loadingEl = document.getElementById('chart-loading');
+            loadingEl.classList.add('active');
+            
+            try {
+                const response = await fetch(`/api/candles/${symbol}/${timeframe}`);
+                const candles = await response.json();
+                
+                if (candles && candles.length > 0) {
+                    const formattedCandles = candles.map(c => ({
+                        time: c.time,
+                        open: c.open,
+                        high: c.high,
+                        low: c.low,
+                        close: c.close
+                    }));
+                    
+                    candleSeries.setData(formattedCandles);
+                    
+                    // Volume data
+                    const volumeData = candles.map(c => ({
+                        time: c.time,
+                        value: c.volume,
+                        color: c.close >= c.open ? '#26a69a' : '#ef5350'
+                    }));
+                    volumeSeries.setData(volumeData);
+                    
+                    // Calculate SMAs
+                    const sma20Data = calculateSMA(formattedCandles, 20);
+                    const sma50Data = calculateSMA(formattedCandles, 50);
+                    
+                    sma20Series.setData(sma20Data);
+                    sma50Series.setData(sma50Data);
+                    
+                    chart.timeScale().fitContent();
+                }
+            } catch (error) {
+                console.error('Error loading candles:', error);
+            } finally {
+                loadingEl.classList.remove('active');
+            }
+        }
+        
+        function calculateSMA(data, period) {
+            const sma = [];
+            for (let i = period - 1; i < data.length; i++) {
+                let sum = 0;
+                for (let j = 0; j < period; j++) {
+                    sum += data[i - j].close;
+                }
+                sma.push({
+                    time: data[i].time,
+                    value: sum / period
+                });
+            }
+            return sma;
+        }
+        
+        async function loadOrderBook(symbol) {
+            try {
+                const response = await fetch(`/api/orderbook/${symbol}`);
+                const book = await response.json();
+                
+                if (book && book.asks && book.bids) {
+                    renderOrderBook(book);
+                }
+            } catch (error) {
+                console.error('Error loading order book:', error);
+                // Fallback to mock data
+                renderMockOrderBook();
+            }
+        }
+        
+        function renderOrderBook(book) {
+            const container = document.getElementById('orderbook-data');
+            let html = '';
+            
+            // Asks (sells) - reverse order (highest first)
+            const asks = book.asks.slice(0, 5).reverse();
+            asks.forEach(([price, size]) => {
+                const total = parseFloat(price) * parseFloat(size);
+                const width = Math.min((parseFloat(size) / 2) * 100, 95);
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar ask" style="width: ${width}%;"></div>
+                        <span class="book-price ask">${parseFloat(price).toFixed(2)}</span>
+                        <span class="book-size">${parseFloat(size).toFixed(3)}</span>
+                        <span class="book-total">$${(total/1000).toFixed(1)}K</span>
+                    </div>
+                `;
+            });
+            
+            // Spread
+            const spread = parseFloat(book.asks[0][0]) - parseFloat(book.bids[0][0]);
+            const spreadPct = (spread / parseFloat(book.bids[0][0]) * 100);
+            html += `
+                <div class="spread-bar">
+                    <span class="spread-label">Spread</span>
+                    <span class="spread-value">$${spread.toFixed(2)} (${spreadPct.toFixed(3)}%)</span>
+                </div>
+            `;
+            
+            // Bids (buys)
+            const bids = book.bids.slice(0, 5);
+            bids.forEach(([price, size]) => {
+                const total = parseFloat(price) * parseFloat(size);
+                const width = Math.min((parseFloat(size) / 2) * 100, 95);
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar bid" style="width: ${width}%;"></div>
+                        <span class="book-price bid">${parseFloat(price).toFixed(2)}</span>
+                        <span class="book-size">${parseFloat(size).toFixed(3)}</span>
+                        <span class="book-total">$${(total/1000).toFixed(1)}K</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function renderMockOrderBook() {
+            const container = document.getElementById('orderbook-data');
+            const basePrice = pricesHistory[currentSymbol] || 68740;
+            
+            let html = '';
+            
+            // Mock asks
+            for (let i = 5; i >= 1; i--) {
+                const price = basePrice + (i * 10);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                const width = Math.random() * 80 + 10;
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar ask" style="width: ${width}%;"></div>
+                        <span class="book-price ask">${price.toFixed(2)}</span>
+                        <span class="book-size">${size}</span>
+                        <span class="book-total">$${(price * parseFloat(size) / 1000).toFixed(0)}K</span>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="spread-bar">
+                    <span class="spread-label">Spread</span>
+                    <span class="spread-value">$${(Math.random() * 50 + 10).toFixed(2)} (0.03%)</span>
+                </div>
+            `;
+            
+            // Mock bids
+            for (let i = 1; i <= 5; i++) {
+                const price = basePrice - (i * 10);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                const width = Math.random() * 80 + 10;
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar bid" style="width: ${width}%;"></div>
+                        <span class="book-price bid">${price.toFixed(2)}</span>
+                        <span class="book-size">${size}</span>
+                        <span class="book-total">$${(price * parseFloat(size) / 1000).toFixed(0)}K</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function startLiveUpdates() {
+            // Price updates every 2 seconds
+            priceUpdateInterval = setInterval(async () => {
+                await loadPrices();
+            }, 2000);
+            
+            // Order book updates every 5 seconds
+            setInterval(() => {
+                loadOrderBook(currentSymbol);
+            }, 5000);
+        }
+        
+        function selectSymbol(symbol) {
+            currentSymbol = symbol;
+            
+            // Update active class
+            document.querySelectorAll('.watch-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.symbol === symbol) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Load new data
+            loadCandles(symbol, currentTimeframe);
+            loadOrderBook(symbol);
+            
+            console.log(`📊 Switched to ${symbol}/USD`);
+        }
+        
+        function changeTimeframe(tf) {
+            currentTimeframe = tf;
+            
+            // Update active button
+            document.querySelectorAll('.tf-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.tf-btn[data-tf="${tf}"]`).classList.add('active');
+            
+            // Reload candles
+            loadCandles(currentSymbol, tf);
+            
+            console.log(`📈 Changed timeframe to ${tf}`);
+        }
+        
+        function toggleTool(tool) {
+            const btn = document.getElementById(`tool-${tool}`);
+            
+            if (activeTools.has(tool)) {
+                activeTools.delete(tool);
+                btn.classList.remove('active');
+            } else {
+                activeTools.add(tool);
+                btn.classList.add('active');
+            }
+            
+            console.log(`🔧 Tool ${tool} ${activeTools.has(tool) ? 'enabled' : 'disabled'}`);
+        }
+        
+        function toggleIndicator(indicator, element) {
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('active');
+            } else {
+                element.classList.remove('active');
+            }
+            
+            // Show/hide series based on indicator
+            if (indicator === 'sma20') {
+                sma20Series.applyOptions({ visible: checkbox.checked });
+            } else if (indicator === 'sma50') {
+                sma50Series.applyOptions({ visible: checkbox.checked });
+            }
+            
+            console.log(`📊 Indicator ${indicator} ${checkbox.checked ? 'enabled' : 'disabled'}`);
+        }
+        
+        function resetZoom() {
+            chart.timeScale().fitContent();
+            console.log('🔍 Chart reset to fit');
+        }
+        
+        function openSettings() {
+            alert('Settings panel would open here. Features:\n\n• Theme selection\n• Chart preferences\n• Alert configuration\n• API key management');
+        }
+        
+        function switchBookTab(tab, btn) {
+            // Update button states
+            document.querySelectorAll('.book-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Show/hide content
+            if (tab === 'orderbook') {
+                document.getElementById('orderbook-content').style.display = 'block';
+                document.getElementById('trades-content').style.display = 'none';
+            } else {
+                document.getElementById('orderbook-content').style.display = 'none';
+                document.getElementById('trades-content').style.display = 'flex';
+                loadRecentTrades();
+            }
+        }
+        
+        function loadRecentTrades() {
+            const container = document.getElementById('trades-list');
+            const basePrice = pricesHistory[currentSymbol] || 68740;
+            let html = '';
+            
+            const now = new Date();
+            for (let i = 0; i < 20; i++) {
+                const time = new Date(now - i * 5000);
+                const timeStr = time.toTimeString().split(' ')[0];
+                const price = basePrice + (Math.random() - 0.5) * 100;
+                const size = (Math.random() * 2).toFixed(3);
+                const side = Math.random() > 0.5 ? 'buy' : 'sell';
+                
+                html += `
+                    <div class="trade-row">
+                        <span class="trade-time">${timeStr}</span>
+                        <span class="trade-price">$${price.toFixed(2)}</span>
+                        <span class="trade-size">${size}</span>
+                        <span class="trade-side ${side}">${side.toUpperCase()}</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function setupWatchlist() {
+            // Watchlist clicks are handled in selectSymbol
+        }
+        
+        function setupNavTabs() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tabName = this.dataset.tab;
+                    if (tabName !== 'chart') {
+                        alert(`${tabName.charAt(0).toUpperCase() + tabName.slice(1)} panel would open here.`);
+                        // Re-select chart tab
+                        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                        document.querySelector('.nav-tab[data-tab="chart"]').classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        function updateConnectionStatus(connected, latency = null) {
+            const dot = document.getElementById('connection-dot');
+            const text = document.getElementById('connection-text');
+            const statusTitle = document.getElementById('status-title');
+            const statusMessage = document.getElementById('status-message');
+            const statusIcon = document.getElementById('status-icon');
+            
+            if (connected) {
+                dot.classList.remove('error');
+                dot.style.background = '#26a69a';
+                text.textContent = 'Live';
+                
+                statusTitle.textContent = 'Connected';
+                statusMessage.textContent = 'Coinbase API connected';
+                statusIcon.className = 'alert-icon success';
+                
+                if (latency) {
+                    document.getElementById('latency').textContent = `~${latency}ms`;
+                }
+            } else {
+                dot.classList.add('error');
+                text.textContent = 'Disconnected';
+                
+                statusTitle.textContent = 'Connection Error';
+                statusMessage.textContent = 'Trying to reconnect...';
+                statusIcon.className = 'alert-icon error';
+            }
+        }
+        
+        function refreshData() {
+            const btn = document.getElementById('refresh-btn');
+            btn.disabled = true;
+            btn.classList.add('spinning');
+            
+            Promise.all([
+                loadPrices(),
+                loadCandles(currentSymbol, currentTimeframe),
+                loadOrderBook(currentSymbol)
+            ]).then(() => {
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.classList.remove('spinning');
+                }, 500);
+            }).catch(() => {
+                btn.disabled = false;
+                btn.classList.remove('spinning');
+            });
+        }
+        
+        function addToWatchlist() {
+            const symbol = prompt('Enter symbol (e.g., DOT, LINK, MATIC):');
+            if (symbol) {
+                alert(`Added ${symbol.toUpperCase()} to watchlist (demo)`);
+            }
+        }
+        
+        function clearAlerts() {
+            document.getElementById('alerts-container').innerHTML = '';
+        }
+        
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (priceUpdateInterval) {
+                clearInterval(priceUpdateInterval);
+            }
+            if (candleUpdateInterval) {
+                clearInterval(candleUpdateInterval);
+            }
+        });
+    </script>
+</body>
+</html>

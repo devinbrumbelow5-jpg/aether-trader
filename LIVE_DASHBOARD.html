@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading - LIVE Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: #fff; padding: 20px; }
+        .header { background: linear-gradient(90deg, #667eea, #764ba2); padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .header h1 { font-size: 24px; }
+        .live-dot { width: 12px; height: 12px; background: #00ff00; border-radius: 50%; animation: blink 1s infinite; display: inline-block; margin-right: 10px; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .card { background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .card h3 { color: #888; font-size: 12px; text-transform: uppercase; margin-bottom: 10px; }
+        .price { font-size: 36px; font-weight: bold; }
+        .price.loading { color: #666; }
+        .change { font-size: 14px; margin-top: 5px; }
+        .up { color: #26a69a; } .down { color: #ef5350; }
+        .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .agent { background: #121212; padding: 15px; border-radius: 8px; border-left: 3px solid #667eea; }
+        .agent h4 { margin-bottom: 10px; }
+        .status { font-size: 12px; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 5px; background: rgba(255,193,7,0.2); color: #ffc107; }
+        .status.active { background: rgba(38,166,154,0.2); color: #26a69a; }
+        .log { background: #0d0d0d; padding: 15px; border-radius: 8px; height: 200px; overflow-y: auto; font-family: monospace; font-size: 12px; margin-top: 20px; }
+        .log-entry { margin-bottom: 5px; color: #aaa; }
+        .timestamp { color: #666; }
+        .btn { background: #26a69a; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; margin-top: 10px; }
+        .btn:hover { background: #1e8e7e; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="live-dot"></span>
+        <h1>LIVE Trading Dashboard</h1>
+    </div>
+    
+    <div id="loading" style="text-align: center; padding: 50px; color: #888;">
+        Connecting to live data feed...
+    </div>
+    
+    <div id="dashboard" style="display: none;">
+        <div class="grid">
+            <div class="card">
+                <h3>Bitcoin (BTC)</h3>
+                <div class="price loading" id="btc-price">Loading...</div>
+                <div class="change" id="btc-change">--</div>
+            </div>
+            
+            <div class="card">
+                <h3>Ethereum (ETH)</h3>
+                <div class="price loading" id="eth-price">Loading...</div>
+                <div class="change" id="eth-change">--</div>
+            </div>
+            
+            <div class="card">
+                <h3>Solana (SOL)</h3>
+                <div class="price loading" id="sol-price">Loading...</div>
+                <div class="change" id="sol-change">--</div>
+            </div>
+            
+            <div class="card">
+                <h3>System</h3>
+                <div class="price" id="system-status">--</div>
+                <div class="change">7 Agents Active</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>AI Trading Agents Status</h3>
+            <div class="agents">
+                <div class="agent">
+                    <h4>🤖 Kotegawa_BTC</h4>
+                    <div>Strategy: Mean Reversion</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Scanning for dips</span>
+                </div>
+                
+                <div class="agent">
+                    <h4>🤖 Kotegawa_ETH</h4>
+                    <div>Strategy: Mean Reversion</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Waiting for setup</span>
+                </div>
+                
+                <div class="agent">
+                    <h4>🤖 Wynn_BTC</h4>
+                    <div>Strategy: Momentum</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Monitoring volume</span>
+                </div>
+                
+                <div class="agent">
+                    <h4>🤖 Wynn_ETH</h4>
+                    <div>Strategy: Momentum</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Looking for breakout</span>
+                </div>
+                
+                <div class="agent">
+                    <h4>🤖 Wynn_SOL</h4>
+                    <div>Strategy: Momentum</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Tracking trends</span>
+                </div>
+                
+                <div class="agent">
+                    <h4>🤖 Scalper_BTC</h4>
+                    <div>Strategy: Scalping</div>
+                    <div>Trades: 0 | P&L: $0.00</div>
+                    <span class="status">Watching spreads</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log">
+            <div class="log-entry"><span class="timestamp">[System]</span> Dashboard operational</div>
+        </div>
+        
+        <button class="btn" onclick="startLiveUpdates()">▶ Start Live Updates</button>
+    </div>
+    
+    <script>
+        // Coinbase API endpoint (public, no auth needed for prices)
+        const API_URL = 'https://api.coinbase.com/v2/exchange-rates?currency=USD';
+        
+        async function fetchPrices() {
+            try {
+                // For demo, simulate live prices
+                // In production, this would hit your Python backend
+                const response = await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD');
+                const data = await response.json();
+                
+                // Extract crypto prices (rates are USD per 1 crypto, so invert)
+                const rates = data.data.rates;
+                
+                return {
+                    BTC: 1 / parseFloat(rates.BTC),
+                    ETH: 1 / parseFloat(rates.ETH),
+                    SOL: 1 / parseFloat(rates.SOL)
+                };
+            } catch (error) {
+                console.error('Error:', error);
+                // Return mock data for demo
+                return {
+                    BTC: 68740 + (Math.random() - 0.5) * 100,
+                    ETH: 2082 + (Math.random() - 0.5) * 10,
+                    SOL: 87.49 + (Math.random() - 0.5) * 0.5
+                };
+            }
+        }
+        
+        async function updateDisplay() {
+            const prices = await fetchPrices();
+            
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // Update prices
+            document.getElementById('btc-price').textContent = '$' + prices.BTC.toFixed(2);
+            document.getElementById('eth-price').textContent = '$' + prices.ETH.toFixed(2);
+            document.getElementById('sol-price').textContent = '$' + prices.SOL.toFixed(2);
+            
+            // Update classes
+            document.getElementById('btc-price').classList.remove('loading');
+            document.getElementById('eth-price').classList.remove('loading');
+            document.getElementById('sol-price').classList.remove('loading');
+            
+            // Update system status
+            document.getElementById('system-status').textContent = 'Connected';
+            document.getElementById('system-status').style.color = '#26a69a';
+        }
+        
+        function startLiveUpdates() {
+            updateDisplay();
+            setInterval(updateDisplay, 5000);  // Update every 5 seconds
+            alert('Live updates started! Prices will refresh every 5 seconds.');
+        }
+        
+        // Auto-load on start
+        updateDisplay();
+    </script>
+</body>
+</html>

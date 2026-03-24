@@ -1,0 +1,582 @@
+2026-03-23 14:41:33,446 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:41:34,765 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:41:34,765 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:41:34,766 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:41:34,766 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:41:34,767 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:41:34,767 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:41:34,816 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:41:35,277 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:41:35,277 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:41:35,277 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,278 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:41:35,278 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,282 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:41:35,282 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:41:35,283 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:41:35,283 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:41:35,283 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:41:35,283 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:41:35,284 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,287 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:41:35,287 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:41:35,288 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 14:42:36,702 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:42:38,170 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:42:38,170 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:42:38,171 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:42:38,172 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:42:38,172 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:42:38,172 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:42:38,221 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:42:38,223 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:42:38,223 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:42:38,223 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,223 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:42:38,223 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,227 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:42:38,227 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:42:38,228 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:42:38,229 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,232 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:42:38,232 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:42:38,232 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:42:38,233 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 14:43:39,444 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:43:40,849 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:43:40,850 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:43:40,851 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:43:40,851 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:43:40,851 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:43:40,852 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:43:40,904 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:43:40,905 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:43:40,906 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:43:40,906 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,906 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:43:40,906 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:43:40,910 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:43:40,911 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,915 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:43:40,915 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:43:40,916 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:43:40,917 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 14:44:41,402 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:44:42,742 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:44:42,742 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:44:42,743 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:44:42,743 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:44:42,744 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:44:42,744 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:44:42,796 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:44:42,797 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:44:42,797 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:44:42,797 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,797 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:44:42,797 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,801 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:44:42,801 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:44:42,801 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:44:42,802 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:44:42,803 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,805 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:44:42,806 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:44:42,807 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 14:45:48,507 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:45:50,011 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:45:50,011 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:45:50,012 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:45:50,012 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:45:50,013 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:45:50,013 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:45:50,069 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:45:50,070 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:45:50,071 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:45:50,071 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,071 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:45:50,071 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:45:50,075 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:45:50,076 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:45:50,077 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,077 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:45:50,077 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,080 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:45:50,080 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:45:50,080 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:45:50,081 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 16:46:40,970 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:46:52,683 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:46:52,683 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:46:52,684 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:46:52,685 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:46:52,685 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:46:52,685 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:46:52,737 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:46:52,739 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:46:52,739 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:46:52,739 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,739 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:46:52,739 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,743 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:46:52,743 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:46:52,744 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:46:52,745 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,748 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:46:52,748 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:46:52,749 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:46:52,749 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:46:52,749 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:46:52,749 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:46:52,750 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:09,260 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:47:10,879 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:47:10,879 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:47:10,880 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:47:10,880 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:47:10,881 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:47:10,881 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:47:10,940 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:47:10,942 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:47:10,942 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:47:10,942 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,942 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:47:10,942 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,947 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:47:10,947 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:47:10,947 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:47:10,948 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:47:10,949 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,953 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:47:10,953 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:47:10,953 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:47:10,954 - [AETHER-COMMANDER] - ======================================================================
+[ML] Model loaded
+[ML] Model loaded
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 239, in <module>
+    commander.run()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 203, in run
+    self.run_enhanced_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/enhanced_aether.py", line 183, in run_enhanced_trading_cycle
+    self.run_trading_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 572, in run_trading_cycle
+    bot.run_cycle()
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 303, in run_cycle
+    self.execute_trade(signal, price)
+  File "/root/.openclaw/workspace/pro-trader/Aether_Commander.py", line 221, in execute_trade
+    should_trade_ml, ml_confidence = self.controller.ml_predictor.should_trade(self.symbol, 'BUY')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AetherMLPredictor' object has no attribute 'should_trade'
+2026-03-23 14:48:12,429 - [AETHER-COMMANDER] - [INIT] Browser integration loaded successfully
+2026-03-23 14:48:13,950 - [AETHER-COMMANDER] - [INIT] ML Predictor not available: cannot import name 'get_predictor' from 'aether_ml_predictor' (/root/.openclaw/workspace/pro-trader/aether_ml_predictor.py)
+2026-03-23 14:48:13,951 - [AETHER-COMMANDER] - [INIT] Sentiment scraper loaded
+2026-03-23 14:48:13,952 - [AETHER-COMMANDER] - [INIT] Risk manager loaded
+2026-03-23 14:48:13,952 - [AETHER-COMMANDER] - [INIT] Alert manager loaded
+2026-03-23 14:48:13,952 - [AETHER-COMMANDER] - [INIT] Strategy selector loaded
+2026-03-23 14:48:13,953 - [AETHER-COMMANDER] - [INIT] MCP integration loaded
+2026-03-23 14:48:14,011 - [AETHER-COMMANDER] - [INIT] Dashboard server loaded
+2026-03-23 14:48:14,013 - [AETHER-COMMANDER] - [DB] Database initialized
+2026-03-23 14:48:14,013 - [AETHER-COMMANDER] - [BROWSER] Market intelligence initialized
+2026-03-23 14:48:14,013 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,013 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:48:14,013 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,017 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:48:14,017 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - AETHER-COMMANDER ONLINE - CENTRALIZED TRADING CONTROL
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - Risk Limits:
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] -   Max Drawdown: 8.0%
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] -   Min Bot Score: 50.0
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [DEPLOY] Initializing bot army...
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_KOT (BTC, kotegawa)
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_WYN (BTC, wynn)
+2026-03-23 14:48:14,018 - [AETHER-COMMANDER] - [BOT CREATED] Aether_BTC_SCL (BTC, scalper)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_KOT (ETH, kotegawa)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_WYN (ETH, wynn)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_ETH_SCL (ETH, scalper)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_KOT (SOL, kotegawa)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_WYN (SOL, wynn)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_SOL_SCL (SOL, scalper)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_KOT (XRP, kotegawa)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_WYN (XRP, wynn)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [BOT CREATED] Aether_XRP_SCL (XRP, scalper)
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - [DEPLOY COMPLETE] 12 bots deployed
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - INITIALIZING ENHANCEMENTS
+2026-03-23 14:48:14,019 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,023 - [AETHER-COMMANDER] - [✓] ML Predictor initialized
+2026-03-23 14:48:14,023 - [AETHER-COMMANDER] - Ignoring legacy account_balance parameter (using DB equity tracking)
+2026-03-23 14:48:14,024 - [AETHER-COMMANDER] - [✓] Risk Manager initialized
+2026-03-23 14:48:14,024 - [AETHER-COMMANDER] - [ALERTS] Alert Manager initialized
+2026-03-23 14:48:14,024 - [AETHER-COMMANDER] - [ALERTS] Telegram not configured - alerts will be logged only
+2026-03-23 14:48:14,024 - [AETHER-COMMANDER] - [✓] Alert Manager initialized
+2026-03-23 14:48:14,024 - [AETHER-COMMANDER] - [STRATEGY] Strategy Selector initialized
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - [✓] Strategy Selector initialized
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - AETHER-TRADER ENHANCED - STARTING OPERATION
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - ======================================================================
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - Features: ML Prediction | Risk Management | Strategy Selection | Browser Intelligence
+2026-03-23 14:48:14,025 - [AETHER-COMMANDER] - ======================================================================

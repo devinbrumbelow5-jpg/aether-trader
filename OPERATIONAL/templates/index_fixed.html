@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Platform - Live Dashboard</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e0e0e0; overflow: hidden; }
+        
+        .app { display: grid; grid-template-columns: 280px 1fr 350px; height: 100vh; }
+        
+        .header { 
+            grid-column: 1 / -1; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            padding: 12px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .logo { font-size: 20px; font-weight: 700; background: linear-gradient(90deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-tabs { display: flex; gap: 8px; }
+        .nav-tab { 
+            padding: 8px 16px; 
+            background: transparent; 
+            border: none; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover, .nav-tab.active { background: rgba(102, 126, 234, 0.2); color: #fff; }
+        
+        .panel { display: none; }
+        .panel.active { display: flex; flex-direction: column; }
+        
+        /* Left Panel */
+        .left-panel { 
+            background: #121212; 
+            border-right: 1px solid #333; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden;
+        }
+        .panel-header { 
+            padding: 16px; 
+            border-bottom: 1px solid #333; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .panel-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+        
+        /* Center Panel */
+        .center-panel { 
+            display: flex; 
+            flex-direction: column; 
+            background: #0a0a0a;
+        }
+        .chart-toolbar { 
+            background: #121212; 
+            padding: 12px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .symbol-name { font-size: 20px; font-weight: 700; }
+        .symbol-details { display: flex; gap: 20px; font-size: 13px; }
+        .detail-item { display: flex; flex-direction: column; }
+        .detail-label { font-size: 10px; color: #888; text-transform: uppercase; }
+        .detail-value { font-weight: 600; }
+        .up { color: #26a69a; } .down { color: #ef5350; }
+        
+        .timeframes { display: flex; background: #1a1a1a; border-radius: 6px; padding: 2px; }
+        .tf-btn { 
+            padding: 6px 12px; 
+            border: none; 
+            background: transparent; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 12px;
+        }
+        .tf-btn.active { background: #667eea; color: #fff; }
+        
+        .chart-container { flex: 1; position: relative; }
+        #mainChart { width: 100%; height: 100%; }
+        
+        /* Portfolio Panel */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .portfolio-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+        .portfolio-card h3 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        .portfolio-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        .portfolio-change {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* AI Agents Panel */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .agent-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 3px solid #667eea;
+        }
+        .agent-card h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .agent-stats {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        /* Backtests Panel */
+        .backtests-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px;
+        }
+        .backtests-table th, .backtests-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        .backtests-table th {
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        /* Alerts Panel */
+        .alerts-list {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .alert-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🔮 Pro Trading Platform</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="chart" onclick="switchTab('chart')">Chart</button>
+                <button class="nav-tab" data-tab="portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+                <button class="nav-tab" data-tab="agents" onclick="switchTab('agents')">AI Agents</button>
+                <button class="nav-tab" data-tab="backtests" onclick="switchTab('backtests')">Backtests</button>
+                <button class="nav-tab" data-tab="alerts" onclick="switchTab('alerts')">Alerts</button>
+            </div>
+        </div>
+
+        <!-- Left Panel (Watchlist) -->
+        <div class="left-panel" id="left-panel">
+            <div class="panel-header">
+                <span class="panel-title">Watchlist</span>
+            </div>
+            <div id="watchlist-items">
+                <!-- Watchlist items generated by JS -->
+            </div>
+        </div>
+
+        <!-- Center Panel -->
+        <div class="center-panel">
+            <!-- Chart Tab -->
+            <div class="panel active" id="chart-panel">
+                <div class="chart-toolbar">
+                    <div class="symbol-details">
+                        <div>
+                            <span class="detail-label">Symbol</span>
+                            <div class="symbol-name" id="header-symbol">BTC/USD</div>
+                        </div>
+                        <div>
+                            <span class="detail-label">Price</span>
+                            <div class="detail-value" id="header-price">--</div>
+                        </div>
+                    </div>
+                    <div class="timeframes">
+                        <button class="tf-btn active" onclick="changeTimeframe('1H')">1H</button>
+                        <button class="tf-btn" onclick="changeTimeframe('4H')">4H</button>
+                        <button class="tf-btn" onclick="changeTimeframe('1D')">1D</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div id="mainChart"></div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab -->
+            <div class="panel" id="portfolio-panel">
+                <div class="portfolio-grid">
+                    <div class="portfolio-card">
+                        <h3>Total Portfolio Value</h3>
+                        <div class="portfolio-value" id="portfolio-total">$70,000.00</div>
+                        <div class="portfolio-change up">+5.2% ($3,452)</div>
+                    </div>
+                    <div class="portfolio-card">
+                        <h3>Daily P&L</h3>
+                        <div class="portfolio-value">+$1,234.00</div>
+                        <div class="portfolio-change up">+1.8%</div>
+                    </div>
+                    <div class="portfolio-card">
+                        <h3>Open Positions</h3>
+                        <div class="portfolio-value">0</div>
+                        <div class="portfolio-change">Waiting for signals</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Agents Tab -->
+            <div class="panel" id="agents-panel">
+                <div class="agents-grid">
+                    <div class="agent-card">
+                        <h4>🤖 Kotegawa_BTC</h4>
+                        <div class="agent-stats">
+                            Strategy: Mean Reversion<br>
+                            Trades: 0 | P&L: $0.00<br>
+                            Status: Scanning for 20% dip
+                        </div>
+                    </div>
+                    <div class="agent-card">
+                        <h4>🤖 Wynn_ETH</h4>
+                        <div class="agent-stats">
+                            Strategy: Momentum Breakout<br>
+                            Trades: 0 | P&L: $0.00<br>
+                            Status: Monitoring volume
+                        </div>
+                    </div>
+                    <div class="agent-card">
+                        <h4>🤖 Scalper_SOL</h4>
+                        <div class="agent-stats">
+                            Strategy: Micro Scalping<br>
+                            Trades: 0 | P&L: $0.00<br>
+                            Status: Watching spreads
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backtests Tab -->
+            <div class="panel" id="backtests-panel">
+                <table class="backtests-table">
+                    <tr>
+                        <th>Strategy</th>
+                        <th>Symbol</th>
+                        <th>Return</th>
+                        <th>Trades</th>
+                        <th>Win Rate</th>
+                    </tr>
+                    <tr>
+                        <td>Kotegawa</td>
+                        <td>BTC</td>
+                        <td class="up">+4.01%</td>
+                        <td>1</td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td>Wynn</td>
+                        <td>BTC</td>
+                        <td class="down">-2.50%</td>
+                        <td>1</td>
+                        <td>0%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div class="panel" id="alerts-panel">
+                <div class="alerts-list">
+                    <div class="alert-item">
+                        <strong>System Online</strong><br>
+                        Connected to Coinbase API
+                    </div>
+                    <div class="alert-item">
+                        <strong>Agents Active</strong><br>
+                        7 AI agents monitoring markets
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel" id="right-panel">
+            <div class="panel-header">
+                <span class="panel-title">Order Book</span>
+            </div>
+            <div id="orderbook">
+                <!-- Order book generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chart, candleSeries, currentSymbol = 'BTC', currentTimeframe = '1H';
+        
+        // Initialize chart with TradingView style
+        function initChart() {
+            const container = document.getElementById('mainChart');
+            
+            chart = LightweightCharts.createChart(container, {
+                layout: {
+                    background: { color: '#0a0a0a' },
+                    textColor: '#e0e0e0',
+                },
+                grid: {
+                    vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                timeScale: {
+                    timeVisible: true,
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                },
+            });
+
+            // TradingView-style candlesticks
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#26a69a',
+                downColor: '#ef5350',
+                borderVisible: false,
+                wickUpColor: '#26a69a',
+                wickDownColor: '#ef5350',
+                priceFormat: {
+                    type: 'price',
+                    precision: 2,
+                    minMove: 0.01,
+                },
+            });
+
+            // Load initial data
+            loadCandles('BTC', '1H');
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            // Update nav tabs
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.nav-tab[data-tab="${tab}"]`).classList.add('active');
+            
+            // Show/hide panels
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`${tab}-panel`).classList.add('panel', 'active');
+            
+            // Show/hide side panels
+            if (tab === 'chart') {
+                document.getElementById('left-panel').style.display = 'flex';
+                document.getElementById('right-panel').style.display = 'flex';
+            } else {
+                document.getElementById('left-panel').style.display = 'none';
+                document.getElementById('right-panel').style.display = 'none';
+            }
+        }
+
+        // Load candle data
+        async function loadCandles(symbol, timeframe) {
+            try {
+                const response = await fetch(`/api/candles/${symbol}/${timeframe}`);
+                const data = await response.json();
+                
+                if (data && data.length > 0) {
+                    candleSeries.setData(data);
+                    chart.timeScale().fitContent();
+                }
+            } catch (error) {
+                console.error('Error loading candles:', error);
+            }
+        }
+
+        // Load live prices
+        async function loadPrices() {
+            try {
+                const response = await fetch('/api/prices');
+                const prices = await response.json();
+                
+                // Update watchlist
+                const watchlistEl = document.getElementById('watchlist-items');
+                let html = '';
+                
+                ['BTC', 'ETH', 'SOL', 'XRP', 'ADA'].forEach(sym => {
+                    const data = prices[sym];
+                    if (data) {
+                        const price = data.price;
+                        const formatted = price >= 1000 
+                            ? '$' + price.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+                            : '$' + price.toFixed(4);
+                        
+                        html += `
+                            <div class="watch-item ${sym === currentSymbol ? 'active' : ''}" onclick="selectSymbol('${sym}')">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                    <span style="font-weight: 600;">${sym}/USD</span>
+                                    <span style="font-weight: 600;">${formatted}</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                watchlistEl.innerHTML = html;
+                
+                // Update header
+                if (prices[currentSymbol]) {
+                    document.getElementById('header-price').textContent = 
+                        '$' + prices[currentSymbol].price.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                }
+                
+            } catch (error) {
+                console.error('Error loading prices:', error);
+            }
+        }
+
+        // Select symbol
+        function selectSymbol(symbol) {
+            currentSymbol = symbol;
+            document.getElementById('header-symbol').textContent = symbol + '/USD';
+            loadCandles(symbol, currentTimeframe);
+            loadPrices();
+        }
+
+        // Change timeframe
+        function changeTimeframe(tf) {
+            currentTimeframe = tf;
+            document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            loadCandles(currentSymbol, tf);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            loadPrices();
+            setInterval(loadPrices, 2000);
+        });
+    </script>
+</body>
+</html>

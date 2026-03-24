@@ -1,0 +1,84 @@
+{
+  "test_info": {
+    "start_time": "2026-03-22T14:25:42.668643",
+    "end_time": "2026-03-22T14:34:16.673086",
+    "duration_minutes": 60,
+    "duration_seconds": 514.004443
+  },
+  "summary": {
+    "total_trades": 0,
+    "total_pnl": 0.0,
+    "agents_active": 3,
+    "test_status": "COMPLETED"
+  },
+  "agent_performance": {
+    "Kotegawa_BTC": {
+      "symbol": "BTC",
+      "strategy": "kotegawa",
+      "initial_balance": 10000.0,
+      "final_balance": 10000.0,
+      "total_pnl": 0.0,
+      "return_percent": 0.0,
+      "total_trades": 0,
+      "win_rate": 0,
+      "ticks_processed": 38,
+      "open_positions": 0
+    },
+    "Wynn_ETH": {
+      "symbol": "ETH",
+      "strategy": "wynn",
+      "initial_balance": 10000.0,
+      "final_balance": 10000.0,
+      "total_pnl": 0.0,
+      "return_percent": 0.0,
+      "total_trades": 0,
+      "win_rate": 0,
+      "ticks_processed": 38,
+      "open_positions": 0
+    },
+    "Scalper_SOL": {
+      "symbol": "SOL",
+      "strategy": "scalper",
+      "initial_balance": 10000.0,
+      "final_balance": 10000.0,
+      "total_pnl": 0.0,
+      "return_percent": 0.0,
+      "total_trades": 0,
+      "win_rate": 0,
+      "ticks_processed": 38,
+      "open_positions": 0
+    }
+  },
+  "market_conditions": {
+    "volatility_summary": {
+      "ETH": {
+        "avg_volatility": 0.0472,
+        "max_volatility": 0.0485,
+        "min_volatility": 0.0076
+      },
+      "BTC": {
+        "avg_volatility": 0.0388,
+        "max_volatility": 0.0397,
+        "min_volatility": 0.0066
+      },
+      "SOL": {
+        "avg_volatility": 0.0485,
+        "max_volatility": 0.0493,
+        "min_volatility": 0.0206
+      }
+    },
+    "trend_summary": []
+  },
+  "trades": {
+    "best_trade": {
+      "agent": "Kotegawa_BTC",
+      "pnl": 0.0
+    },
+    "worst_trade": {
+      "agent": "Kotegawa_BTC",
+      "pnl": 0.0
+    },
+    "trade_log": []
+  },
+  "errors": []
+}

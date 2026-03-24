@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-03-23T16:58:18.532632",
+  "sources_fetched": [
+    "binance"
+  ],
+  "data": {
+    "binance": {
+      "source": "binance",
+      "data": {
+        "funding_rates": {},
+        "open_interest": {}
+      },
+      "timestamp": "2026-03-23T16:58:18.531458"
+    }
+  },
+  "trading_signals": []
+}

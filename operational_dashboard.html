@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading - LIVE Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: #fff; padding: 20px; }
+        .header { background: linear-gradient(90deg, #667eea, #764ba2); padding: 20px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 24px; }
+        .live-dot { width: 12px; height: 12px; background: #00ff00; border-radius: 50%; animation: blink 1s infinite; display: inline-block; margin-right: 10px; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .card { background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .card h3 { color: #888; font-size: 12px; text-transform: uppercase; margin-bottom: 10px; }
+        .price { font-size: 36px; font-weight: bold; }
+        .change { font-size: 14px; margin-top: 5px; }
+        .up { color: #26a69a; } .down { color: #ef5350; }
+        .chart-container { background: #1a1a1a; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        #priceChart { height: 300px; }
+        .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .agent { background: #121212; padding: 15px; border-radius: 8px; border-left: 3px solid #667eea; }
+        .agent h4 { margin-bottom: 10px; }
+        .agent-stats { font-size: 12px; color: #888; }
+        .status { font-size: 12px; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 5px; }
+        .status.active { background: rgba(38, 166, 154, 0.2); color: #26a69a; }
+        .status.waiting { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+        .log { background: #0d0d0d; padding: 15px; border-radius: 8px; height: 150px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+        .log-entry { margin-bottom: 5px; color: #aaa; }
+        .timestamp { color: #666; }
+        .error { color: #ef5350; }
+        .success { color: #26a69a; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <span class="live-dot"></span>
+            <h1>LIVE Trading Dashboard</h1>
+        </div>
+        <div id="connection-status">Connecting...</div>
+    </div>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>Bitcoin (BTC)</h3>
+            <div class="price" id="btc-price">--</div>
+            <div class="change" id="btc-change">--</div>
+        </div>
+        
+        <div class="card">
+            <h3>Ethereum (ETH)</h3>
+            <div class="price" id="eth-price">--</div>
+            <div class="change" id="eth-change">--</div>
+        </div>
+        
+        <div class="card">
+            <h3>Solana (SOL)</h3>
+            <div class="price" id="sol-price">--</div>
+            <div class="change" id="sol-change">--</div>
+        </div>
+        
+        <div class="card">
+            <h3>System Status</h3>
+            <div class="price" id="last-update">--</div>
+            <div class="change" id="agent-count">--</div>
+        </div>
+    </div>
+    
+    <div class="chart-container">
+        <h3>Price History (Live)</h3>
+        <canvas id="priceChart"></canvas>
+    </div>
+    
+    <div class="grid">
+        <div class="card" style="grid-column: span 2;">
+            <h3>AI Trading Agents</h3>
+            <div class="agents" id="agents-container">
+                <div class="agent">
+                    <h4>Loading agents...</h4>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>System Log</h3>
+            <div class="log" id="log-container">
+                <div class="log-entry"><span class="timestamp">[START]</span> Initializing...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Price history for chart
+        const priceHistory = {
+            BTC: [],
+            ETH: [],
+            SOL: []
+        };
+        const maxHistory = 50;
+        
+        // Chart setup
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [
+                    { label: 'BTC', data: [], borderColor: '#f7931a', tension: 0.1 },
+                    { label: 'ETH', data: [], borderColor: '#627eea', tension: 0.1 },
+                    { label: 'SOL', data: [], borderColor: '#00ffa3', tension: 0.1 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: false },
+                    y: { grid: { color: '#333' }, ticks: { color: '#888' } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#fff' } }
+                }
+            }
+        });
+        
+        // Add log entry
+        function addLog(message, type = 'normal') {
+            const container = document.getElementById('log-container');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            if (type === 'error') entry.classList.add('error');
+            if (type === 'success') entry.classList.add('success');
+            entry.innerHTML = `<span class="timestamp">[${time}]</span> ${message}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // Update UI with data
+        function updateUI(data) {
+            // Update prices
+            if (data.prices) {
+                for (const [symbol, tick] of Object.entries(data.prices)) {
+                    const priceEl = document.getElementById(`${symbol.toLowerCase()}-price`);
+                    const changeEl = document.getElementById(`${symbol.toLowerCase()}-change`);
+                    
+                    if (priceEl) {
+                        priceEl.textContent = `$${tick.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                    }
+                    
+                    if (changeEl) {
+                        const change = tick.change;
+                        const changePct = ((change / tick.price) * 100).toFixed(2);
+                        changeEl.textContent = `${change >= 0 ? '▲' : '▼'} ${Math.abs(changePct)}%`;
+                        changeEl.className = `change ${change >= 0 ? 'up' : 'down'}`;
+                    }
+                    
+                    // Update chart data
+                    if (priceHistory[symbol]) {
+                        priceHistory[symbol].push(tick.price);
+                        if (priceHistory[symbol].length > maxHistory) {
+                            priceHistory[symbol].shift();
+                        }
+                    }
+                }
+                
+                // Update chart
+                chart.data.labels = priceHistory.BTC.map((_, i) => i);
+                chart.data.datasets[0].data = priceHistory.BTC;
+                chart.data.datasets[1].data = priceHistory.ETH;
+                chart.data.datasets[2].data = priceHistory.SOL;
+                chart.update('none');  // Update without animation
+            }
+            
+            // Update status
+            if (data.last_update) {
+                document.getElementById('last-update').textContent = 'Live';
+                document.getElementById('agent-count').textContent = `${data.agents?.length || 0} Agents Active`;
+            }
+            
+            // Update agents
+            if (data.agents) {
+                const container = document.getElementById('agents-container');
+                container.innerHTML = data.agents.map(agent => `
+                    <div class="agent">
+                        <h4>🤖 ${agent.name}</h4>
+                        <div class="agent-stats">
+                            Strategy: ${agent.strategy}<br>
+                            Trades: ${agent.total_trades} | P&L: $${agent.total_pnl?.toFixed(2) || '0.00'}<br>
+                            <span class="status ${agent.total_trades > 0 ? 'active' : 'waiting'}">
+                                ${agent.total_trades > 0 ? 'Trading' : 'Scanning'}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update connection status
+            const statusEl = document.getElementById('connection-status');
+            if (data.connected) {
+                statusEl.textContent = '✅ Connected to Coinbase';
+                statusEl.style.color = '#26a69a';
+            } else {
+                statusEl.textContent = '⚠️ Disconnected';
+                statusEl.style.color = '#ef5350';
+            }
+        }
+        
+        // Fetch data from API
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/data');
+                if (!response.ok) throw new Error('API Error');
+                const data = await response.json();
+                updateUI(data);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                addLog('Connection error: ' + error.message, 'error');
+                document.getElementById('connection-status').textContent = '❌ Connection Failed';
+                document.getElementById('connection-status').style.color = '#ef5350';
+            }
+        }
+        
+        // Initial fetch and interval
+        addLog('Dashboard initialized', 'success');
+        addLog('Connecting to trading system...');
+        fetchData();
+        setInterval(fetchData, 2000);  // Update every 2 seconds
+        
+        addLog('Auto-refresh enabled (2s interval)', 'success');
+    </script>
+</body>
+</html>

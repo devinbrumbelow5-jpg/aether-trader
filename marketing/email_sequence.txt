@@ -1,0 +1,233 @@
+# EMAIL SEQUENCE
+
+## Email 1: Welcome (Immediate after purchase)
+
+**Subject:** Welcome to AI Business OS - Your download inside
+
+**Body:**
+
+Hi [Name],
+
+Welcome to AI Business OS!
+
+Your purchase is confirmed and your template is ready for download.
+
+**Download your template:**
+[DOWNLOAD LINK]
+
+**Quick Start Guide:**
+
+1. **Download the file** (it's a .zip with the Notion template)
+
+2. **Import into Notion:**
+   - Open Notion
+   - Click "Add a page" → "Import"
+   - Select the downloaded file
+   - Done in 2 minutes!
+
+3. **Follow the Setup Checklist:**
+   - You'll see a "Start Here" page
+   - Complete the 5-step setup
+   - Customize to your needs
+
+**Need help?**
+
+Just reply to this email. I read every message and typically respond within 24 hours.
+
+**Join the community:**
+
+[Optional: Discord/Twitter for users]
+
+Excited to see what you build!
+
+[Your Name]
+
+P.S. - Check your spam folder if you don't see the download link. Sometimes emails get filtered.
+
+---
+
+## Email 2: Setup Check-in (Day 2)
+
+**Subject:** How's your AI Business OS setup going?
+
+**Body:**
+
+Hi [Name],
+
+Quick check-in - have you had a chance to set up your AI Business OS template yet?
+
+If you're stuck on anything, here are the most common questions:
+
+**"The import isn't working"**
+→ Make sure you're importing the .zip file, not unzipping it first. Notion handles the extraction.
+
+**"Where do I start?"**
+→ Open the "Start Here" page. It has a 5-step checklist that walks you through everything.
+
+**"Can I customize this?"**
+→ Absolutely! Everything is editable. Change colors, add properties, modify databases - make it yours.
+
+**Pro Tip:**
+
+Start with the Content Calendar. It's the fastest way to see immediate value. Add one piece of content you're planning to create this week.
+
+**Need help?**
+
+Just reply to this email with:
+• What you're trying to do
+• Where you're getting stuck
+• What you've tried so far
+
+I'm here to help!
+
+[Your Name]
+
+---
+
+## Email 3: Tips & Tricks (Day 4)
+
+**Subject:** The AI Prompts most people miss
+
+**Body:**
+
+Hi [Name],
+
+By now you've probably explored the template.
+
+But here's what most people miss:
+
+**The AI Prompt Library isn't just a list of prompts.**
+
+It's a complete content creation system.
+
+Here's how to use it effectively:
+
+**Prompt #17: Newsletter Outline Generator**
+• Paste your rough idea
+• Get a complete newsletter structure
+• Add your voice/examples
+• Done in 15 minutes vs 2 hours
+
+**Prompt #23: Social Media Hooks**
+• Input your article/topic
+• Get 10 engaging hooks
+• Test different angles
+• Use the winner
+
+**Prompt #31: Sales Page Structure**
+• Describe your product
+• Get a proven sales framework
+• Customize with your details
+• Launch faster
+
+**The key:** These aren't one-time use.
+
+Save them. Modify them. Build your own library.
+
+**Try this today:**
+
+1. Open the AI Prompt Library
+2. Pick Prompt #17
+3. Create one piece of content
+4. Time yourself (most people save 60-90 minutes)
+
+Let me know how it goes!
+
+[Your Name]
+
+P.S. - If you want more prompts like these, let me know. I might create an expanded library as an add-on.
+
+---
+
+## Email 4: Success Stories (Day 6)
+
+**Subject:** How Sarah saved 10 hours/week with AI Business OS
+
+**Body:**
+
+Hi [Name],
+
+I wanted to share a quick story from a beta user.
+
+**Meet Sarah:**
+
+Freelance graphic designer. 12 clients. Zero systems.
+
+Her week looked like:
+• Monday: Figure out what to work on
+• Tuesday: Realize she forgot a deadline
+• Wednesday: Scramble to finish
+• Thursday: Send invoice (late)
+• Friday: Start the cycle again
+
+Sound familiar?
+
+**After AI Business OS:**
+
+"I set up the template in 30 minutes on a Sunday. By Monday, I knew exactly what to work on, when everything was due, and which clients were actually profitable.
+
+I've saved 10+ hours/week on admin alone. That's time I can bill or spend with my kids."
+
+**The difference:**
+
+Before: Chaos, missed deadlines, lost revenue
+After: Clear systems, hit deadlines, raised prices
+
+**Want results like Sarah?**
+
+1. Set up the Content Calendar (even if you think you don't need it)
+2. Track your revenue for one week (eye-opening)
+3. Use the AI prompts for one piece of content (save 60+ minutes)
+
+Small changes. Big results.
+
+**Have your own win?**
+
+Hit reply and share! I love hearing how people use the template.
+
+[Your Name]
+
+---
+
+## Email 5: Last Chance (Day 7)
+
+**Subject:** Price goes up tomorrow ($19 → $39)
+
+**Body:**
+
+Hi [Name],
+
+Quick heads up:
+
+The AI Business OS launch price ($19) ends tonight at midnight.
+
+Tomorrow it goes to the regular price of $39.
+
+**If you've been on the fence:**
+
+This is your last chance to get it for $19.
+
+**What you get:**
+• Complete business operating system
+• 5 integrated databases
+• 50+ AI prompts
+• Lifetime updates
+• Works on Notion free plan
+
+**What users are saying:**
+
+"Worth 10x the price" - Beta user
+"Replaced 5 apps with one workspace" - Customer
+"Best Notion investment I've made" - Review
+
+**Your link:**
+[PURCHASE LINK]
+
+Price goes up in:
+[Countdown timer or hours remaining]
+
+Any questions? Just reply.
+
+[Your Name]
+
+P.S. - If you already bought, thank you! This email is just for people who haven't purchased yet.

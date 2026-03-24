@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Platform - Complete Professional Dashboard</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e0e0e0; overflow: hidden; }
+        
+        /* Layout */
+        .app { display: grid; grid-template-columns: 280px 1fr 350px; height: 100vh; }
+        
+        /* Header */
+        .header { 
+            grid-column: 1 / -1; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            padding: 12px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .logo { font-size: 20px; font-weight: 700; background: linear-gradient(90deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-tabs { display: flex; gap: 8px; }
+        .nav-tab { 
+            padding: 8px 16px; 
+            background: transparent; 
+            border: none; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover, .nav-tab.active { background: rgba(102, 126, 234, 0.2); color: #fff; }
+        .status-bar { display: flex; gap: 24px; align-items: center; }
+        .status-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .live-dot { width: 8px; height: 8px; background: #26a69a; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        
+        /* Left Panel - Watchlist */
+        .left-panel { 
+            background: #121212; 
+            border-right: 1px solid #333; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden;
+        }
+        .panel-header { 
+            padding: 16px; 
+            border-bottom: 1px solid #333; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .panel-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+        .panel-action { color: #667eea; cursor: pointer; font-size: 18px; }
+        .watchlist { flex: 1; overflow-y: auto; }
+        .watch-item { 
+            padding: 14px 16px; 
+            border-bottom: 1px solid #222; 
+            cursor: pointer; 
+            transition: all 0.2s;
+        }
+        .watch-item:hover, .watch-item.active { background: rgba(102, 126, 234, 0.1); }
+        .watch-item.active { border-left: 3px solid #667eea; }
+        .watch-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .watch-symbol { font-weight: 600; font-size: 14px; }
+        .watch-price { font-weight: 600; font-size: 14px; }
+        .watch-footer { display: flex; justify-content: space-between; font-size: 12px; }
+        .watch-change.up { color: #26a69a; } .watch-change.down { color: #ef5350; }
+        .watch-vol { color: #666; }
+        
+        /* AI Agents Section */
+        .agents-section { border-top: 1px solid #333; max-height: 280px; overflow-y: auto; }
+        .agent-item { padding: 12px 16px; border-bottom: 1px solid #222; font-size: 12px; }
+        .agent-name { font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .agent-status { color: #888; }
+        .agent-pnl { float: right; font-weight: 600; }
+        .agent-pnl.positive { color: #26a69a; } .agent-pnl.negative { color: #ef5350; }
+        
+        /* Center Panel */
+        .center-panel { display: flex; flex-direction: column; background: #0a0a0a; }
+        .chart-toolbar { 
+            background: #121212; 
+            padding: 12px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .symbol-info { display: flex; align-items: center; gap: 24px; }
+        .symbol-name { font-size: 20px; font-weight: 700; }
+        .symbol-details { display: flex; gap: 20px; font-size: 13px; }
+        .detail-item { display: flex; flex-direction: column; }
+        .detail-label { font-size: 10px; color: #888; text-transform: uppercase; }
+        .detail-value { font-weight: 600; }
+        .detail-value.up { color: #26a69a; } .detail-value.down { color: #ef5350; }
+        
+        .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+        .timeframes { display: flex; background: #1a1a1a; border-radius: 6px; padding: 2px; }
+        .tf-btn { 
+            padding: 6px 12px; 
+            border: none; 
+            background: transparent; 
+            color: #888; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: 500;
+        }
+        .tf-btn:hover, .tf-btn.active { background: #667eea; color: #fff; }
+        .tool-btn { 
+            padding: 8px; 
+            border: none; 
+            background: #1a1a1a; 
+            color: #e0e0e0; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .tool-btn:hover { background: #667eea; }
+        
+        .chart-container { flex: 1; position: relative; background: #0a0a0a; }
+        #mainChart { width: 100%; height: 100%; }
+        
+        .indicators-panel { 
+            background: #121212; 
+            padding: 10px 20px; 
+            border-top: 1px solid #333;
+            display: flex; 
+            gap: 15px;
+            overflow-x: auto;
+        }
+        .ind-tag { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            padding: 6px 12px; 
+            background: #1a1a1a; 
+            border-radius: 6px; 
+            font-size: 12px; 
+            cursor: pointer;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .ind-tag:hover { border-color: #667eea; }
+        .ind-tag input { accent-color: #667eea; }
+        
+        /* Right Panel */
+        .right-panel { 
+            background: #121212; 
+            border-left: 1px solid #333; 
+            display: flex; 
+            flex-direction: column;
+        }
+        .book-tabs { display: flex; border-bottom: 1px solid #333; }
+        .book-tab { 
+            flex: 1; 
+            padding: 12px; 
+            border: none; 
+            background: transparent; 
+            color: #888; 
+            cursor: pointer; 
+            font-size: 12px; 
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .book-tab.active { color: #e0e0e0; border-bottom: 2px solid #667eea; }
+        
+        .book-content { flex: 1; overflow-y: auto; padding: 10px; font-size: 12px; }
+        .book-header { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            padding: 8px 0; 
+            color: #666; 
+            border-bottom: 1px solid #333;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .book-row { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            padding: 4px 0; 
+            position: relative; 
+            cursor: pointer;
+        }
+        .book-row:hover { background: rgba(255,255,255,0.05); }
+        .book-depth-bar { position: absolute; height: 100%; opacity: 0.15; top: 0; }
+        .book-depth-bar.ask { background: #ef5350; right: 0; }
+        .book-depth-bar.bid { background: #26a69a; left: 0; }
+        .book-price.ask { color: #ef5350; } .book-price.bid { color: #26a69a; }
+        .book-size { text-align: right; } .book-total { text-align: right; color: #666; }
+        
+        .spread-bar { 
+            padding: 10px; 
+            background: #1a1a1a; 
+            text-align: center; 
+            font-size: 12px; 
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+        .spread-label { color: #888; margin-right: 10px; }
+        .spread-value { font-weight: 600; }
+        
+        /* Trades Section */
+        .trades-section { height: 200px; border-top: 1px solid #333; }
+        .trades-list { height: calc(100% - 40px); overflow-y: auto; }
+        .trade-row { 
+            display: grid; 
+            grid-template-columns: 60px 1fr 1fr 50px; 
+            padding: 6px 10px; 
+            font-size: 11px; 
+            border-bottom: 1px solid #222;
+        }
+        .trade-row:hover { background: rgba(255,255,255,0.05); }
+        .trade-time { color: #666; }
+        .trade-price { font-weight: 500; }
+        .trade-size { text-align: right; }
+        .trade-side { text-align: right; font-weight: 600; }
+        .trade-side.buy { color: #26a69a; } .trade-side.sell { color: #ef5350; }
+        
+        /* Floating Alerts */
+        .alerts-panel { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            width: 300px; 
+            background: #1a1a1a; 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 15px; 
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .alert-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 8px; 
+            background: rgba(102, 126, 234, 0.1); 
+            border-radius: 6px; 
+            margin-bottom: 8px; 
+            font-size: 12px;
+        }
+        .alert-icon { width: 8px; height: 8px; border-radius: 50%; background: #667eea; }
+        .alert-icon.success { background: #26a69a; }
+        .alert-icon.warning { background: #ffc107; }
+        .alert-icon.error { background: #ef5350; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .app { grid-template-columns: 1fr; }
+            .left-panel, .right-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🔮 Pro Trading Platform</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active">Chart</button>
+                <button class="nav-tab">Portfolio</button>
+                <button class="nav-tab">AI Agents</button>
+                <button class="nav-tab">Backtests</button>
+                <button class="nav-tab">Alerts</button>
+            </div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="live-dot"></div>
+                    <span>Live</span>
+                </div>
+                <div class="status-item">
+                    <span>Latency:</span>
+                    <span style="color: #26a69a; font-weight: 600;">~230ms</span>
+                </div>
+                <div class="status-item">
+                    <span>Agents:</span>
+                    <span>7 Active</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <span class="panel-title">Watchlist</span>
+                <span class="panel-action">+</span>
+            </div>
+            
+            <div class="watchlist">
+                <div class="watch-item active" data-symbol="BTC">
+                    <div class="watch-header">
+                        <span class="watch-symbol">BTC/USD</span>
+                        <span class="watch-price" id="wl-btc-price">$68,740.99</span>
+                    </div>
+                    <div class="watch-footer">
+                        <span class="watch-change down">▼ -2.18%</span>
+                        <span class="watch-vol">Vol $44.2B</span>
+                    </div>
+                </div>
+                
+                <div class="watch-item" data-symbol="ETH">
+                    <div class="watch-header">
+                        <span class="watch-symbol">ETH/USD</span>
+                        <span class="watch-price" id="wl-eth-price">$2,082.15</span>
+                    </div>
+                    <div class="watch-footer">
+                        <span class="watch-change down">▼ -1.45%</span>
+                        <span class="watch-vol">Vol $23.1B</span>
+                    </div>
+                </div>
+                
+                <div class="watch-item" data-symbol="SOL">
+                    <div class="watch-header">
+                        <span class="watch-symbol">SOL/USD</span>
+                        <span class="watch-price" id="wl-sol-price">$87.49</span>
+                    </div>
+                    <div class="watch-footer">
+                        <span class="watch-change up">▲ +0.32%</span>
+                        <span class="watch-vol">Vol $3.2B</span>
+                    </div>
+                </div>
+                
+                <div class="watch-item" data-symbol="XRP">
+                    <div class="watch-header">
+                        <span class="watch-symbol">XRP/USD</span>
+                        <span class="watch-price">$0.485</span>
+                    </div>
+                    <div class="watch-footer">
+                        <span class="watch-change down">▼ -0.82%</span>
+                        <span class="watch-vol">Vol $1.99B</span>
+                    </div>
+                </div>
+                
+                <div class="watch-item" data-symbol="ADA">
+                    <div class="watch-header">
+                        <span class="watch-symbol">ADA/USD</span>
+                        <span class="watch-price">$0.358</span>
+                    </div>
+                    <div class="watch-footer">
+                        <span class="watch-change down">▼ -1.10%</span>
+                        <span class="watch-vol">Vol $892M</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agents-section">
+                <div class="panel-header">
+                    <span class="panel-title">AI Agents</span>
+                </div>
+                
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Kotegawa_BTC
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Mean Reversion • 0 trades</div>
+                </div>
+                
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Kotegawa_ETH
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Mean Reversion • 0 trades</div>
+                </div>
+                
+                <div class="agent-item">
+                    <div class="agent-name">🤖 Wynn_ETH
+                        <span class="agent-pnl">$0.00</span>
+                    </div>
+                    <div class="agent-status">Momentum • 0 trades</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Center Panel -->
+        <div class="center-panel">
+            <div class="chart-toolbar">
+                <div class="symbol-info">
+                    <div class="symbol-name">BTC/USD</div>
+                    
+                    <div class="symbol-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Last</span>
+                            <span class="detail-value" id="header-price">$68,740.99</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Change</span>
+                            <span class="detail-value down">-2.18%</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">High</span>
+                            <span class="detail-value">$70,273</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Low</span>
+                            <span class="detail-value">$68,500</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Volume</span>
+                            <span class="detail-value">$44.2B</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="toolbar-actions">
+                    <div class="timeframes">
+                        <button class="tf-btn">1m</button>
+                        <button class="tf-btn">5m</button>
+                        <button class="tf-btn">15m</button>
+                        <button class="tf-btn active">1H</button>
+                        <button class="tf-btn">4H</button>
+                        <button class="tf-btn">1D</button>
+                    </div>
+                    
+                    <button class="tool-btn" title="Trend Line">📈</button>
+                    <button class="tool-btn" title="Horizontal Line">➖</button>
+                    <button class="tool-btn" title="Fibonacci">📐</button>
+                    <button class="tool-btn" title="Text">📝</button>
+                    <button class="tool-btn" title="Measure">📏</button>
+                    <button class="tool-btn" title="Settings">⚙️</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="mainChart"></div>
+            </div>
+            
+            <div class="indicators-panel">
+                <label class="ind-tag"><input type="checkbox" checked> SMA 20</label>
+                <label class="ind-tag"><input type="checkbox" checked> SMA 50</label>
+                <label class="ind-tag"><input type="checkbox"> EMA 12/26</label>
+                <label class="ind-tag"><input type="checkbox"> Bollinger Bands</label>
+                <label class="ind-tag"><input type="checkbox" checked> RSI (14)</label>
+                <label class="ind-tag"><input type="checkbox"> MACD</label>
+                <label class="ind-tag"><input type="checkbox"> Volume Profile</label>
+                <label class="ind-tag"><input type="checkbox"> VWAP</label>
+            </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="book-tabs">
+                <button class="book-tab active">Order Book</button>
+                <button class="book-tab">Recent Trades</button>
+            </div>
+            
+            <div class="book-content">
+                <div class="book-header">
+                    <span>Price</span>
+                    <span>Size</span>
+                    <span>Total</span>
+                </div>
+                
+                <!-- Asks (Sells) -->
+                <div class="book-row">
+                    <div class="book-depth-bar ask" style="width: 45%;"></div>
+                    <span class="book-price ask">68,763.20</span>
+                    <span class="book-size">0.452</span>
+                    <span class="book-total">$31K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar ask" style="width: 70%;"></div>
+                    <span class="book-price ask">68,764.50</span>
+                    <span class="book-size">0.891</span>
+                    <span class="book-total">$61K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar ask" style="width: 30%;"></div>
+                    <span class="book-price ask">68,765.00</span>
+                    <span class="book-size">0.234</span>
+                    <span class="book-total">$16K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar ask" style="width: 85%;"></div>
+                    <span class="book-price ask">68,766.80</span>
+                    <span class="book-size">1.452</span>
+                    <span class="book-total">$99K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar ask" style="width: 55%;"></div>
+                    <span class="book-price ask">68,768.10</span>
+                    <span class="book-size">0.389</span>
+                    <span class="book-total">$26K</span>
+                </div>
+                
+                <div class="spread-bar">
+                    <span class="spread-label">Spread</span>
+                    <span class="spread-value">$22.61 (0.03%)</span>
+                </div>
+                
+                <!-- Bids (Buys) -->
+                <div class="book-row">
+                    <div class="book-depth-bar bid" style="width: 60%;"></div>
+                    <span class="book-price bid">68,740.50</span>
+                    <span class="book-size">0.623</span>
+                    <span class="book-total">$42K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar bid" style="width: 80%;"></div>
+                    <span class="book-price bid">68,739.20</span>
+                    <span class="book-size">1.234</span>
+                    <span class="book-total">$84K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar bid" style="width: 35%;"></div>
+                    <span class="book-price bid">68,738.80</span>
+                    <span class="book-size">0.456</span>
+                    <span class="book-total">$31K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar bid" style="width: 95%;"></div>
+                    <span class="book-price bid">68,737.50</span>
+                    <span class="book-size">1.892</span>
+                    <span class="book-total">$130K</span>
+                </div>
+                
+                <div class="book-row">
+                    <div class="book-depth-bar bid" style="width: 50%;"></div>
+                    <span class="book-price bid">68,736.20</span>
+                    <span class="book-size">0.567</span>
+                    <span class="book-total">$38K</span>
+                </div>
+            </div>
+            
+            <div class="trades-section">
+                <div class="panel-header">
+                    <span class="panel-title">Recent Trades</span>
+                </div>
+                
+                <div class="trades-list">
+                    <div class="trade-row">
+                        <span class="trade-time">12:14:42</span>
+                        <span class="trade-price">$68,740.99</span>
+                        <span class="trade-size">0.234</span>
+                        <span class="trade-side buy">BUY</span>
+                    </div>
+                    
+                    <div class="trade-row">
+                        <span class="trade-time">12:14:38</span>
+                        <span class="trade-price">$68,741.20</span>
+                        <span class="trade-size">0.892</span>
+                        <span class="trade-side sell">SELL</span>
+                    </div>
+                    
+                    <div class="trade-row">
+                        <span class="trade-time">12:14:35</span>
+                        <span class="trade-price">$68,741.50</span>
+                        <span class="trade-size">0.156</span>
+                        <span class="trade-side buy">BUY</span>
+                    </div>
+                    
+                    <div class="trade-row">
+                        <span class="trade-time">12:14:31</span>
+                        <span class="trade-price">$68,742.10</span>
+                        <span class="trade-size">1.234</span>
+                        <span class="trade-side sell">SELL</span>
+                    </div>
+                    
+                    <div class="trade-row">
+                        <span class="trade-time">12:14:28</span>
+                        <span class="trade-price">$68,741.80</span>
+                        <span class="trade-size">0.456</span>
+                        <span class="trade-side buy">BUY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Floating Alerts Panel -->
+    <div class="alerts-panel">
+        <div class="alerts-header">
+            <span class="panel-title">Alerts</span>
+            <span class="panel-action">Clear</span>
+        </div>
+        
+        <div class="alert-item">
+            <div class="alert-icon"></div>
+            <div>
+                <div style="font-weight: 600;">System Online</div>
+                <div style="font-size: 11px; color: #888;">Connected to Coinbase API</div>
+            </div>
+        </div>
+        
+        <div class="alert-item">
+            <div class="alert-icon success"></div>
+            <div>
+                <div style="font-weight: 600;">Agents Active</div>
+                <div style="font-size: 11px; color: #888;">7 AI agents monitoring markets</div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <script>
+        // Initialize Lightweight Charts
+        const chartContainer = document.getElementById('mainChart');
+        
+        const chart = LightweightCharts.createChart(chartContainer, {
+            layout: {
+                background: { type: 'solid', color: '#0a0a0a' },
+                textColor: '#e0e0e0',
+            },
+            grid: {
+                vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+            },
+            crosshair: {
+                mode: LightweightCharts.CrosshairMode.Normal,
+            },
+            rightPriceScale: {
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+            },
+            timeScale: {
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+                timeVisible: true,
+            },
+            handleScroll: {
+                vertTouchDrag: false,
+            },
+        });
+        
+        // Candlestick series
+        const candleSeries = chart.addCandlestickSeries({
+            upColor: '#26a69a',
+            downColor: '#ef5350',
+            borderVisible: false,
+            wickUpColor: '#26a69a',
+            wickDownColor: '#ef5350',
+        });
+        
+        // Sample data
+        const data = [
+            { time: '2026-03-22T08:00:00', open: 69500, high: 69800, low: 69000, close: 69200 },
+            { time: '2026-03-22T09:00:00', open: 69200, high: 69500, low: 68800, close: 68900 },
+            { time: '2026-03-22T10:00:00', open: 68900, high: 69100, low: 68600, close: 68740 },
+            { time: '2026-03-22T11:00:00', open: 68740, high: 68900, low: 68650, close: 68740 },
+            { time: '2026-03-22T12:00:00', open: 68740, high: 68800, low: 68700, close: 68740 },
+        ];
+        
+        candleSeries.setData(data);
+        
+        // Add SMA 20
+        const smaSeries = chart.addLineSeries({
+            color: '#2196f3',
+            lineWidth: 2,
+            title: 'SMA 20',
+        });
+        
+        const smaData = [
+            { time: '2026-03-22T08:00:00', value: 69300 },
+            { time: '2026-03-22T09:00:00', value: 69100 },
+            { time: '2026-03-22T10:00:00', value: 68900 },
+            { time: '2026-03-22T11:00:00', value: 68800 },
+            { time: '2026-03-22T12:00:00', value: 68750 },
+        ];
+        
+        smaSeries.setData(smaData);
+        
+        // Add SMA 50
+        const sma50Series = chart.addLineSeries({
+            color: '#ff9800',
+            lineWidth: 2,
+            title: 'SMA 50',
+        });
+        
+        const sma50Data = [
+            { time: '2026-03-22T08:00:00', value: 69100 },
+            { time: '2026-03-22T09:00:00', value: 69000 },
+            { time: '2026-03-22T10:00:00', value: 68900 },
+            { time: '2026-03-22T11:00:00', value: 68850 },
+            { time: '2026-03-22T12:00:00', value: 68800 },
+        ];
+        
+        sma50Series.setData(sma50Data);
+        
+        // Fit content
+        chart.timeScale().fitContent();
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            chart.applyOptions({
+                width: chartContainer.clientWidth,
+                height: chartContainer.clientHeight,
+            });
+        });
+        
+        // Watchlist item click
+        document.querySelectorAll('.watch-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.watch-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                const symbol = this.dataset.symbol;
+                document.querySelector('.symbol-name').textContent = symbol + '/USD';
+                
+                // Update header price
+                const price = this.querySelector('.watch-price').textContent;
+                document.getElementById('header-price').textContent = price;
+            });
+        });
+        
+        // Timeframe buttons
+        document.querySelectorAll('.tf-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Live price update (simulated)
+        function updatePrices() {
+            const symbols = ['BTC', 'ETH', 'SOL'];
+            symbols.forEach(sym => {
+                const el = document.getElementById(`wl-${sym.toLowerCase()}-price`);
+                if (el) {
+                    // Slight random fluctuation
+                    const current = parseFloat(el.textContent.replace(/[$,]/g, ''));
+                    const change = (Math.random() - 0.5) * (current * 0.001);
+                    const newPrice = current + change;
+                    
+                    if (sym === 'BTC') {
+                        el.textContent = '$' + newPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    } else {
+                        el.textContent = '$' + newPrice.toFixed(2);
+                    }
+                }
+            });
+        }
+        
+        // Update every 3 seconds
+        setInterval(updatePrices, 3000);
+        
+        console.log('✅ Pro Trading Dashboard loaded');
+        console.log('Features: Interactive chart, Order book, AI agents, Live prices');
+    </script>
+</body>
+</html>

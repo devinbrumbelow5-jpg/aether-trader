@@ -1,0 +1,15 @@
+[Unit]
+Description=Aether Trader Enhanced
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/root/.openclaw/workspace/pro-trader
+ExecStart=/usr/bin/python3 /root/.openclaw/workspace/pro-trader/enhanced_aether.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/.openclaw/workspace/pro-trader/logs/trading.log
+StandardError=append:/root/.openclaw/workspace/pro-trader/logs/trading.log
+
+[Install]
+WantedBy=multi-user.target

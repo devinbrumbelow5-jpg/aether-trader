@@ -1,0 +1,77 @@
+{
+  "created": "2026-03-22T18:41:20.437915",
+  "credentials_stored": [
+    "reddit"
+  ],
+  "daily_tasks": {
+    "reddit": [
+      {
+        "subreddit": "passive_income",
+        "action": "income_update"
+      }
+    ],
+    "twitter": [
+      {
+        "time": "09:00",
+        "type": "value_tweet",
+        "content": "morning_tip"
+      },
+      {
+        "time": "12:00",
+        "type": "engagement",
+        "content": "reply_to_mentions"
+      },
+      {
+        "time": "15:00",
+        "type": "thread",
+        "content": "educational"
+      },
+      {
+        "time": "18:00",
+        "type": "social_proof",
+        "content": "testimonial"
+      },
+      {
+        "time": "21:00",
+        "type": "cta",
+        "content": "soft_pitch"
+      }
+    ],
+    "pinterest": [
+      {
+        "time": "08:00",
+        "pin": "template_showcase",
+        "board": "Notion Templates"
+      },
+      {
+        "time": "13:00",
+        "pin": "before_after",
+        "board": "Business Organization"
+      },
+      {
+        "time": "19:00",
+        "pin": "feature_highlight",
+        "board": "Productivity Tools"
+      }
+    ]
+  },
+  "posting_times": {
+    "reddit": [
+      "10:00",
+      "14:00",
+      "19:00"
+    ],
+    "twitter": [
+      "09:00",
+      "12:00",
+      "15:00",
+      "18:00",
+      "21:00"
+    ],
+    "pinterest": [
+      "08:00",
+      "13:00",
+      "19:00"
+    ]
+  }
+}

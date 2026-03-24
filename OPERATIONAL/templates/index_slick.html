@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Platform</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111;
+            --bg-card: #1a1a1a;
+            --border: #2a2a2a;
+            --accent: #667eea;
+            --green: #26a69a;
+            --red: #ef5350;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-primary); 
+            color: #e0e0e0; 
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Ultra-compact header */
+        .header { 
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 48px;
+        }
+        
+        .logo { 
+            font-size: 16px; 
+            font-weight: 700; 
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo::before {
+            content: '🔮';
+            font-size: 18px;
+        }
+        
+        .nav-tabs { 
+            display: flex; 
+            gap: 4px;
+            background: rgba(255,255,255,0.05);
+            padding: 4px;
+            border-radius: 6px;
+        }
+        
+        .nav-tab { 
+            padding: 6px 14px; 
+            background: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .nav-tab:hover, .nav-tab.active { 
+            background: var(--accent); 
+            color: #fff; 
+        }
+        
+        .status-bar { 
+            display: flex; 
+            gap: 16px; 
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .live-dot { 
+            width: 6px; 
+            height: 6px; 
+            background: var(--green); 
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { opacity: 1; } 
+            50% { opacity: 0.4; } 
+        }
+        
+        /* Main layout - Chart dominates */
+        .main-container {
+            display: grid;
+            grid-template-columns: 260px 1fr 300px;
+            grid-template-rows: 1fr auto;
+            height: calc(100vh - 48px);
+        }
+        
+        /* Left sidebar - Agents on main page */
+        .left-sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .sidebar-section {
+            border-bottom: 1px solid var(--border);
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .sidebar-section:last-child {
+            border-bottom: none;
+        }
+        
+        .sidebar-header {
+            padding: 12px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        /* Watchlist */
+        .watchlist { padding: 8px; }
+        
+        .watch-item { 
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+        }
+        
+        .watch-item:hover, .watch-item.active { 
+            background: rgba(102, 126, 234, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .watch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .watch-symbol { font-weight: 600; font-size: 13px; }
+        .watch-price { font-weight: 600; font-size: 13px; }
+        
+        .watch-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-top: 4px;
+            color: #666;
+        }
+        
+        /* AI Agents on main page */
+        .agents-list { padding: 8px; }
+        
+        .agent-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 2px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .agent-card:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(2px);
+        }
+        
+        .agent-name {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .agent-strategy {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+        }
+        
+        .agent-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+        
+        .agent-pnl {
+            color: var(--green);
+            font-weight: 600;
+        }
+        
+        /* Center - Massive Chart */
+        .center-panel {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            min-height: 0;
+        }
+        
+        .chart-toolbar {
+            background: var(--bg-secondary);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .symbol-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .symbol-main {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .symbol-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .symbol-change {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .price-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            text-align: left;
+        }
+        
+        .stat-label {
+            font-size: 9px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        
+        .timeframes {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 3px;
+            border-radius: 6px;
+            gap: 2px;
+        }
+        
+        .tf-btn {
+            padding: 5px 10px;
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .tf-btn:hover, .tf-btn.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        
+        /* Chart takes remaining space */
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 0;
+        }
+        
+        #mainChart {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Right sidebar - Portfolio on main page */
+        .right-sidebar {
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* Portfolio Card */
+        .portfolio-summary {
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .portfolio-title {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .portfolio-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .portfolio-change {
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        
+        /* Positions */
+        .positions-list { padding: 8px; }
+        
+        .position-item {
+            background: var(--bg-card);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .position-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        
+        .position-symbol {
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .position-pnl {
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .position-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        /* Order Book */
+        .orderbook-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .book-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 8px 12px;
+            font-size: 9px;
+            color: #666;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .book-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        
+        .book-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 4px 8px;
+            font-size: 11px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .book-row:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .book-depth-bar {
+            position: absolute;
+            height: 100%;
+            opacity: 0.15;
+            top: 0;
+        }
+        
+        .book-depth-bar.ask { background: var(--red); right: 0; }
+        .book-depth-bar.bid { background: var(--green); left: 0; }
+        
+        .book-price.ask { color: var(--red); }
+        .book-price.bid { color: var(--green); }
+        
+        .spread-bar {
+            padding: 6px;
+            text-align: center;
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(0,0,0,0.3);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+    </style>
+</head>
+<body>
+    <!-- Compact Header -->
+    <div class="header">
+        <div class="logo">Pro Trading Platform</div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('chart')">Chart</button>
+            <button class="nav-tab" onclick="switchTab('analysis')">Analysis</button>
+            <button class="nav-tab" onclick="switchTab('history')">History</button>
+            <button class="nav-tab" onclick="switchTab('settings')">Settings</button>
+        </div>
+        
+        <div class="status-bar">
+            <span><span class="live-dot"></span>Live</span>
+            <span style="color: #888;">~230ms</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Sidebar: Watchlist + Agents -->
+        <div class="left-sidebar">
+            <!-- Watchlist -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">Watchlist</div>
+                <div class="watchlist" id="watchlist">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+            
+            <!-- AI Agents on main page -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">AI Agents</div>
+                <div class="agents-list" id="agents-list">
+                    <div class="agent-card">
+                        <div class="agent-name">🤖 Kotegawa_BTC</div>
+                        <div class="agent-strategy">Mean Reversion</div>
+                        <div class="agent-stats">
+                            <span>0 trades</span>
+                            <span class="agent-pnl">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-card">
+                        <div class="agent-name">🤖 Wynn_ETH</div>
+                        <div class="agent-strategy">Momentum</div>
+                        <div class="agent-stats">
+                            <span>0 trades</span>
+                            <span class="agent-pnl">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-card">
+                        <div class="agent-name">🤖 Scalper_SOL</div>
+                        <div class="agent-strategy">Scalping</div>
+                        <div class="agent-stats">
+                            <span>0 trades</span>
+                            <span class="agent-pnl">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center: Massive Interactive Chart -->
+        <div class="center-panel" id="chart-panel">
+            <div class="chart-toolbar">
+                <div class="symbol-info">
+                    <div class="symbol-main">
+                        <div class="symbol-name" id="symbol-name">BTC/USD</div>
+                        <div class="symbol-change up" id="symbol-change">+2.18%</div>
+                    </div>
+                    
+                    <div class="price-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Last</div>
+                            <div class="stat-value" id="last-price">$68,740</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-label">High</div>
+                            <div class="stat-value">$70,273</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-label">Low</div>
+                            <div class="stat-value">$68,500</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-label">Vol</div>
+                            <div class="stat-value">$44.2B</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeframes">
+                    <button class="tf-btn" onclick="changeTimeframe('1m')">1m</button>
+                    <button class="tf-btn" onclick="changeTimeframe('5m')">5m</button>
+                    <button class="tf-btn active" onclick="changeTimeframe('1H')">1H</button>
+                    <button class="tf-btn" onclick="changeTimeframe('4H')">4H</button>
+                    <button class="tf-btn" onclick="changeTimeframe('1D')">1D</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div id="mainChart"></div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Portfolio + Order Book -->
+        <div class="right-sidebar">
+            <!-- Portfolio Summary on main page -->
+            <div class="portfolio-summary">
+                <div class="portfolio-title">Portfolio Value</div>
+                <div class="portfolio-value" id="portfolio-total">$70,000.00</div>
+                
+                <div class="portfolio-change up">+5.2% ($3,452)</div>
+            </div>
+            
+            <!-- Open Positions -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">Positions (0)</div>
+                
+                <div class="positions-list" id="positions-list">
+                    <div style="padding: 20px; text-align: center; color: #666; font-size: 12px;">
+                        No open positions<br>
+                        Agents scanning for signals...
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Book -->
+            <div class="sidebar-section orderbook-section">
+                <div class="sidebar-header">Order Book</div>
+                
+                <div class="book-header">
+                    <span>Price</span>
+                    <span>Size</span>
+                    <span>Total</span>
+                </div>
+                
+                <div class="book-content" id="orderbook">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart setup with full interactivity
+        let chart, candleSeries, currentSymbol = 'BTC', currentTimeframe = '1H';
+        
+        function initChart() {
+            const container = document.getElementById('mainChart');
+            
+            chart = LightweightCharts.createChart(container, {
+                layout: {
+                    background: { color: '#0a0a0a' },
+                    textColor: '#e0e0e0',
+                },
+                grid: {
+                    vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                rightPriceScale: {
+                    scaleMargins: {
+                        top: 0.1,
+                        bottom: 0.1,
+                    },
+                },
+                timeScale: {
+                    timeVisible: true,
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    fixLeftEdge: true,
+                    fixRightEdge: true,
+                },
+                handleScroll: {
+                    vertTouchDrag: false,
+                },
+                handleScale: {
+                    axisPressedMouseMove: true,
+                },
+            });
+
+            // TradingView-style candlesticks
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#26a69a',
+                downColor: '#ef5350',
+                borderVisible: false,
+                wickUpColor: '#26a69a',
+                wickDownColor: '#ef5350',
+                priceFormat: {
+                    type: 'price',
+                    precision: 2,
+                    minMove: 0.01,
+                },
+            });
+
+            // Demo data
+            const demoData = [
+                { time: 1773849600, open: 68000, high: 68500, low: 67500, close: 68200 },
+                { time: 1773853200, open: 68200, high: 69000, low: 68000, close: 68800 },
+                { time: 1773856800, open: 68800, high: 69200, low: 68500, close: 69000 },
+                { time: 1773860400, open: 69000, high: 69100, low: 68500, close: 68700 },
+                { time: 1773864000, open: 68700, high: 68800, low: 68000, close: 68200 },
+                { time: 1773867600, open: 68200, high: 68500, low: 67800, close: 68400 },
+                { time: 1773871200, open: 68400, high: 68600, low: 68200, close: 68500 },
+                { time: 1773874800, open: 68500, high: 68900, low: 68400, close: 68800 },
+                { time: 1773878400, open: 68800, high: 69200, low: 68700, close: 69100 },
+                { time: 1773882000, open: 69100, high: 69300, low: 68900, close: 69000 },
+            ];
+            
+            candleSeries.setData(demoData);
+            chart.timeScale().fitContent();
+
+            // Enable all interactions
+            chart.applyOptions({
+                handleScroll: {
+                    vertTouchDrag: false,
+                },
+                handleScale: {
+                    axisPressedMouseMove: true,
+                },
+            });
+        }
+
+        // Watchlist
+        const symbols = [
+            { symbol: 'BTC', price: 68740, change: 2.18 },
+            { symbol: 'ETH', price: 2082, change: -1.45 },
+            { symbol: 'SOL', price: 87.49, change: 0.32 },
+            { symbol: 'XRP', price: 0.485, change: -0.82 },
+            { symbol: 'ADA', price: 0.358, change: -1.10 },
+        ];
+
+        function renderWatchlist() {
+            const container = document.getElementById('watchlist');
+            let html = '';
+            
+            symbols.forEach(sym => {
+                const isActive = sym.symbol === currentSymbol;
+                const changeClass = sym.change >= 0 ? 'up' : 'down';
+                const formattedPrice = sym.price >= 1000 
+                    ? '$' + sym.price.toLocaleString()
+                    : '$' + sym.price.toFixed(3);
+                
+                html += `
+                    <div class="watch-item ${isActive ? 'active' : ''}" onclick="selectSymbol('${sym.symbol}')">
+                        <div class="watch-row">
+                            <span class="watch-symbol">${sym.symbol}/USD</span>
+                            <span class="watch-price">${formattedPrice}</span>
+                        </div>
+                        <div class="watch-meta">
+                            <span class="${changeClass}">${sym.change > 0 ? '▲' : '▼'} ${Math.abs(sym.change)}%</span>
+                            <span>Vol loading...</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Order book
+        function renderOrderBook() {
+            const container = document.getElementById('orderbook');
+            const basePrice = 68740;
+            let html = '';
+            
+            // Asks
+            for (let i = 5; i >= 1; i--) {
+                const price = basePrice + (i * 15);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                const width = Math.random() * 60 + 20;
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar ask" style="width: ${width}%;"></div>
+                        <span class="book-price ask">${price.toFixed(2)}</span>
+                        <span>${size}</span>
+                        <span>$${(price * parseFloat(size) / 1000).toFixed(1)}K</span>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="spread-bar">
+                    Spread $22.61 (0.03%)
+                </div>
+            `;
+            
+            // Bids
+            for (let i = 1; i <= 5; i++) {
+                const price = basePrice - (i * 15);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                const width = Math.random() * 60 + 20;
+                html += `
+                    <div class="book-row">
+                        <div class="book-depth-bar bid" style="width: ${width}%;"></div>
+                        <span class="book-price bid">${price.toFixed(2)}</span>
+                        <span>${size}</span>
+                        <span>$${(price * parseFloat(size) / 1000).toFixed(1)}K</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // Select symbol
+        function selectSymbol(symbol) {
+            currentSymbol = symbol;
+            document.getElementById('symbol-name').textContent = symbol + '/USD';
+            renderWatchlist();
+            // Would load new chart data here
+        }
+
+        // Change timeframe
+        function changeTimeframe(tf) {
+            document.querySelectorAll('.tf-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            // Would reload candles here
+        }
+
+        // Switch tab (simplified)
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab !== 'chart') {
+                alert(tab.charAt(0).toUpperCase() + tab.slice(1) + ' panel coming soon');
+                // Revert to chart
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('.nav-tab').classList.add('active');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderWatchlist();
+            renderOrderBook();
+        });
+    </script>
+</body>
+</html>

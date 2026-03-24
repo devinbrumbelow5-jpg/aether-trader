@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-03-23T08:22:24.733945",
+  "price": 71377.69,
+  "agent_status": {
+    "name": "Test_Kotegawa_BTC",
+    "balance": 10000,
+    "open_positions": 0,
+    "total_trades": 0,
+    "win_rate": 0,
+    "total_pnl": 0.0,
+    "ticks_received": 193
+  },
+  "running": true
+}

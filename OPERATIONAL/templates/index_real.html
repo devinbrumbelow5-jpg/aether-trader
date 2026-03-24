@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading - Live</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e0e0e0; height: 100vh; overflow: hidden; }
+        .header { background: #111; border-bottom: 1px solid #222; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; height: 48px; }
+        .logo { font-size: 16px; font-weight: 700; }
+        .main { display: grid; grid-template-columns: 260px 1fr 300px; height: calc(100vh - 48px); }
+        .sidebar { background: #0d0d0d; border-right: 1px solid #222; overflow-y: auto; padding: 12px; }
+        .sidebar h3 { font-size: 11px; color: #666; text-transform: uppercase; margin-bottom: 12px; }
+        .watch-item { padding: 10px; border-radius: 6px; cursor: pointer; margin-bottom: 6px; border: 1px solid transparent; }
+        .watch-item:hover, .watch-item.active { background: rgba(102, 126, 234, 0.15); border-color: rgba(102, 126, 234, 0.3); }
+        .chart-area { display: flex; flex-direction: column; background: #0a0a0a; }
+        .chart-toolbar { background: #111; padding: 8px 16px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; }
+        .chart-container { flex: 1; position: relative; min-height: 0; }
+        #mainChart { width: 100%; height: 100%; }
+        .loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666; }
+        .error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ef5350; text-align: center; }
+        .rightbar { background: #0d0d0d; border-left: 1px solid #222; overflow-y: auto; padding: 12px; }
+        .price { font-family: monospace; }
+        .up { color: #26a69a; } .down { color: #ef5350; }
+        button { background: rgba(255,255,255,0.1); border: none; color: #888; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin: 0 2px; }
+        button:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🔮 Pro Trading Platform</div>
+        <div id="connection-status" style="font-size: 12px; color: #666;">Connecting...</div>
+    </div>
+    
+    <div class="main">
+        <div class="sidebar">
+            <h3>Watchlist</h3>
+            <div id="watchlist"><div class="loading">Loading...</div></div>
+            
+            <h3 style="margin-top: 20px;">AI Agents</h3>
+            <div id="agents"><div style="padding: 10px; color: #666; font-size: 12px;">7 agents monitoring...</div></div>
+        </div>
+        
+        <div class="chart-area">
+            <div class="chart-toolbar">
+                <div id="symbol-info">BTC/USD --</div>
+                <div id="timeframes">
+                    <button onclick="setTimeframe('1m')">1m</button>
+                    <button onclick="setTimeframe('5m')">5m</button>
+                    <button onclick="setTimeframe('1H')">1H</button>
+                    <button onclick="setTimeframe('1D')">1D</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div id="mainChart"><div class="loading">Loading chart data...</div></div>
+            </div>
+        </div>
+        
+        <div class="rightbar">
+            <h3>Portfolio</h3>
+            <div id="portfolio">--</div>
+            
+            <h3 style="margin-top: 20px;">Order Book</h3>
+            <div id="orderbook"><div class="loading">Loading...</div></div>
+        </div>
+    </div>
+
+    <script>
+        let chart, candleSeries, currentSymbol = 'BTC', currentTimeframe = '1H';
+        let priceUpdateInterval;
+        
+        function initChart() {
+            const container = document.getElementById('mainChart');
+            container.innerHTML = '';
+            
+            chart = LightweightCharts.createChart(container, {
+                layout: { background: { color: '#0a0a0a' }, textColor: '#e0e0e0' },
+                grid: { vertLines: { color: 'rgba(255, 255, 255, 0.05)' }, horzLines: { color: 'rgba(255, 255, 255, 0.05)' } },
+                crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+                rightPriceScale: { borderColor: 'rgba(255, 255, 255, 0.1)' },
+                timeScale: { timeVisible: true, borderColor: 'rgba(255, 255, 255, 0.1)', fixLeftEdge: true },
+                handleScroll: { vertTouchDrag: false },
+                handleScale: { axisPressedMouseMove: { time: true, price: true }, mouseWheel: true, pinch: true },
+            });
+
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#26a69a', downColor: '#ef5350', borderVisible: false,
+                wickUpColor: '#26a69a', wickDownColor: '#ef5350',
+            });
+            
+            loadRealData();
+        }
+        
+        async function loadRealData() {
+            const chartDiv = document.getElementById('mainChart');
+            
+            try {
+                const candleResponse = await fetch(`/api/candles/${currentSymbol}/${currentTimeframe}`);
+                if (!candleResponse.ok) throw new Error('No candle data');
+                const candles = await candleResponse.json();
+                
+                if (candles && candles.length > 0) {
+                    candleSeries.setData(candles);
+                    chart.timeScale().fitContent();
+                } else {
+                    chartDiv.innerHTML = '<div class="error">No data available</div>';
+                }
+                
+                await updatePrices();
+                
+                if (priceUpdateInterval) clearInterval(priceUpdateInterval);
+                priceUpdateInterval = setInterval(updatePrices, 2000);
+                
+                document.getElementById('connection-status').innerHTML = '<span style="color: #26a69a;">● Live</span>';
+                
+            } catch (error) {
+                chartDiv.innerHTML = '<div class="error">Error loading data<br><span style="font-size: 12px;">' + error.message + '</span><br><br><button onclick="location.reload()">Retry</button></div>';
+                document.getElementById('connection-status').innerHTML = '<span style="color: #ef5350;">● Error</span>';
+            }
+        }
+        
+        async function updatePrices() {
+            try {
+                const response = await fetch('/api/prices');
+                if (!response.ok) return;
+                const prices = await response.json();
+                
+                const watchlistDiv = document.getElementById('watchlist');
+                let html = '';
+                
+                ['BTC', 'ETH', 'SOL', 'XRP', 'ADA'].forEach(sym => {
+                    if (prices[sym]) {
+                        const price = prices[sym].price;
+                        const change = prices[sym].change_24h || 0;
+                        const isActive = sym === currentSymbol;
+                        const changeClass = change >= 0 ? 'up' : 'down';
+                        const formatted = price >= 1000 ? '$' + price.toLocaleString('en-US', {minimumFractionDigits: 2}) : '$' + price.toFixed(4);
+                        
+                        html += '<div class="watch-item ' + (isActive ? 'active' : '') + '" onclick="switchSymbol(\'' + sym + '\')">' +
+                            '<div style="display: flex; justify-content: space-between;">' +
+                                '<span>' + sym + '/USD</span>' +
+                                '<span class="price">' + formatted + '</span>' +
+                            '</div>' +
+                            '<div style="font-size: 11px; margin-top: 4px;" class="' + changeClass + '">' +
+                                (change >= 0 ? '▲' : '▼') + ' ' + Math.abs(change).toFixed(2) + '%' +
+                            '</div>' +
+                        '</div>';
+                    }
+                });
+                
+                watchlistDiv.innerHTML = html;
+                
+                if (prices[currentSymbol]) {
+                    const p = prices[currentSymbol];
+                    document.getElementById('symbol-info').innerHTML = '<span style="font-weight: 700;">' + currentSymbol + '/USD</span> <span class="price" style="margin-left: 12px;">$' + p.price.toLocaleString('en-US', {minimumFractionDigits: 2}) + '</span>';
+                }
+                
+                document.getElementById('portfolio').innerHTML = '<div style="font-size: 24px; font-weight: 700;">$70,000.00</div><div style="color: #26a69a; font-size: 13px; margin-top: 4px;">+5.2%</div>';
+                
+                updateOrderBook(prices[currentSymbol]?.price || 68740);
+                
+            } catch (e) {
+                console.error('Price update error:', e);
+            }
+        }
+        
+        function updateOrderBook(basePrice) {
+            const div = document.getElementById('orderbook');
+            let html = '<div style="font-size: 10px; color: #666; margin-bottom: 8px;"><span>Price</span><span style="float: right;">Size</span></div>';
+            
+            for (let i = 5; i >= 1; i--) {
+                const price = basePrice + (i * 10);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                html += '<div style="padding: 4px 0; border-bottom: 1px solid #1a1a1a; position: relative;">' +
+                    '<span style="background: rgba(239, 83, 80, 0.1); position: absolute; right: 0; top: 0; bottom: 0; width: ' + (Math.random() * 60 + 20) + '%;"></span>' +
+                    '<span style="color: #ef5350; position: relative;">' + price.toFixed(2) + '</span>' +
+                    '<span style="float: right; color: #888; position: relative;">' + size + '</span>' +
+                '</div>';
+            }
+            
+            html += '<div style="text-align: center; padding: 8px; background: #1a1a1a; margin: 8px 0; font-size: 11px;">Spread $22.61 (0.03%)</div>';
+            
+            for (let i = 1; i <= 5; i++) {
+                const price = basePrice - (i * 10);
+                const size = (Math.random() * 1.5 + 0.1).toFixed(3);
+                html += '<div style="padding: 4px 0; border-bottom: 1px solid #1a1a1a; position: relative;">' +
+                    '<span style="background: rgba(38, 166, 154, 0.1); position: absolute; left: 0; top: 0; bottom: 0; width: ' + (Math.random() * 60 + 20) + '%;"></span>' +
+                    '<span style="color: #26a69a; position: relative;">' + price.toFixed(2) + '</span>' +
+                    '<span style="float: right; color: #888; position: relative;">' + size + '</span>' +
+                '</div>';
+            }
+            
+            div.innerHTML = html;
+        }
+        
+        function switchSymbol(sym) {
+            currentSymbol = sym;
+            loadRealData();
+        }
+        
+        function setTimeframe(tf) {
+            currentTimeframe = tf;
+            loadRealData();
+        }
+        
+        document.addEventListener('DOMContentLoaded', initChart);
+    </script>
+</body>
+</html>

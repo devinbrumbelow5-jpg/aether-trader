@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Chart Test</title>
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body style="background: #0a0a0a; margin: 0;">
+    <div id="chart" style="width: 100vw; height: 100vh;"></div>
+    <script>
+        const chart = LightweightCharts.createChart(document.getElementById('chart'), {
+            layout: { background: { color: '#0a0a0a' }, textColor: '#e0e0e0' },
+            grid: { vertLines: { color: 'rgba(255, 255, 255, 0.05)' }, horzLines: { color: 'rgba(255, 255, 255, 0.05)' } },
+        });
+        
+        const candleSeries = chart.addCandlestickSeries({
+            upColor: '#26a69a', downColor: '#ef5350',
+            wickUpColor: '#26a69a', wickDownColor: '#ef5350',
+            borderVisible: false
+        });
+        
+        // Test data
+        const data = [
+            { time: '2024-01-01', open: 68000, high: 68500, low: 67500, close: 68200 },
+            { time: '2024-01-02', open: 68200, high: 69000, low: 68000, close: 68800 },
+            { time: '2024-01-03', open: 68800, high: 69200, low: 68500, close: 69000 },
+            { time: '2024-01-04', open: 69000, high: 69100, low: 68500, close: 68700 },
+            { time: '2024-01-05', open: 68700, high: 68800, low: 68000, close: 68200 },
+        ];
+        
+        candleSeries.setData(data);
+        chart.timeScale().fitContent();
+        
+        console.log('Chart loaded successfully');
+    </script>
+</body>
+</html>

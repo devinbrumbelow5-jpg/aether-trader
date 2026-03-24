@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trading Platform - Professional Grade</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 30px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .status-bar {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #26a69a;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .latency { color: #26a69a; font-weight: 600; }
+        
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            background: #121212;
+            border-right: 1px solid #333;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .watchlist-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .watchlist-item:hover {
+            background: #252525;
+            border-color: #667eea;
+        }
+        
+        .watchlist-item.active {
+            background: #1e2538;
+            border-color: #667eea;
+        }
+        
+        .symbol-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .symbol-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .symbol-price {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .symbol-change {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .positive { color: #26a69a; }
+        .negative { color: #ef5350; }
+        
+        .main-content {
+            padding: 20px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 12px;
+        }
+        
+        .selected-symbol {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .big-price {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .price-change {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+        }
+        
+        .timeframes {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .tf-btn {
+            background: #252525;
+            border: none;
+            color: #888;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .tf-btn:hover, .tf-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .chart-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .indicators-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .indicator-tag {
+            background: #252525;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .indicator-tag input {
+            accent-color: #667eea;
+        }
+        
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .panel {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .order-book {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .book-side {
+            font-size: 12px;
+        }
+        
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            margin-bottom: 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .book-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            position: relative;
+        }
+        
+        .book-row.bid { color: #26a69a; }
+        .book-row.ask { color: #ef5350; }
+        
+        .book-depth {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            opacity: 0.2;
+        }
+        
+        .book-depth.bid { background: #26a69a; right: 0; }
+        .book-depth.ask { background: #ef5350; left: 0; }
+        
+        .trades-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .trades-table th {
+            text-align: left;
+            padding: 10px;
+            color: #888;
+            font-weight: 500;
+            border-bottom: 1px solid #333;
+        }
+        
+        .trades-table td {
+            padding: 10px;
+            border-bottom: 1px solid #252525;
+        }
+        
+        .trades-table tr:hover {
+            background: #252525;
+        }
+        
+        .trade-buy { color: #26a69a; }
+        .trade-sell { color: #ef5350; }
+        
+        @media (max-width: 1200px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔮 Pro Trading Platform</h1>
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-dot"></span>
+                <span>Live</span>
+            </div>
+            <div class="status-item">
+                <span>Latency:</span>
+                <span class="latency">~230ms</span>
+            </div>
+            <div class="status-item">
+                <span>Data Source:</span>
+                <span>Coinbase Pro API</span>
+            </div>
+            <div class="status-item">
+                <span>Agents Active:</span>
+                <span>7</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="section-title">Watchlist</div>
+            
+            <div class="watchlist-item active">
+                <div class="symbol-row">
+                    <span class="symbol-name">BTC/USD</span>
+                    <span class="symbol-price">$68,740</span>
+                </div>
+                <div class="symbol-change negative">-2.18% ▼</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">ETH/USD</span>
+                    <span class="symbol-price">$2,082</span>
+                </div>
+                <div class="symbol-change negative">-1.45% ▼</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">SOL/USD</span>
+                    <span class="symbol-price">$87.49</span>
+                </div>
+                <div class="symbol-change positive">+0.32% ▲</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">XRP/USD</span>
+                    <span class="symbol-price">$0.485</span>
+                </div>
+                <div class="symbol-change negative">-0.82% ▼</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">ADA/USD</span>
+                    <span class="symbol-price">$0.358</span>
+                </div>
+                <div class="symbol-change negative">-1.10% ▼</div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 30px;">AI Agents</div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">🤖 Kotegawa_BTC</span>
+                    <span class="symbol-price" style="font-size: 12px;">Mean Reversion</span>
+                </div>
+                <div class="symbol-change">Active • 0 trades</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">🤖 Wynn_ETH</span>
+                    <span class="symbol-price" style="font-size: 12px;">Momentum</span>
+                </div>
+                <div class="symbol-change">Active • 0 trades</div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="symbol-row">
+                    <span class="symbol-name">🤖 Scalper_SOL</span>
+                    <span class="symbol-price" style="font-size: 12px;">Scalping</span>
+                </div>
+                <div class="symbol-change">Active • 0 trades</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="selected-symbol">
+                    <div>
+                        <div style="font-size: 13px; color: #888; margin-bottom: 5px;">BTC/USD</div>
+                        <div class="big-price">$68,740.99</div>
+                    </div>
+                    <div class="price-change">
+                        <span class="negative">-$1,532.45</span>
+                        <span style="color: #888;">-2.18% (24h)</span>
+                    </div>
+                </div>
+                
+                <div class="timeframes">
+                    <button class="tf-btn">1m</button>
+                    <button class="tf-btn">5m</button>
+                    <button class="tf-btn">15m</button>
+                    <button class="tf-btn active">1H</button>
+                    <button class="tf-btn">4H</button>
+                    <button class="tf-btn">1D</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="indicators-row">
+                    <label class="indicator-tag">
+                        <input type="checkbox" checked> SMA 20
+                    </label>
+                    <label class="indicator-tag">
+                        <input type="checkbox" checked> SMA 50
+                    </label>
+                    <label class="indicator-tag">
+                        <input type="checkbox"> Bollinger Bands
+                    </label>
+                    <label class="indicator-tag">
+                        <input type="checkbox" checked> RSI
+                    </label>
+                    <label class="indicator-tag">
+                        <input type="checkbox"> MACD
+                    </label>
+                    <label class="indicator-tag">
+                        <input type="checkbox"> Volume Profile
+                    </label>
+                </div>
+                
+                <div id="chart" style="height: 450px;"></div>
+            </div>
+            
+            <div class="bottom-grid">
+                <div class="panel">
+                    <div class="panel-title">Order Book</div>
+                    <div class="order-book">
+                        <div class="book-side">
+                            <div class="book-header">
+                                <span>Price</span>
+                                <span>Size</span>
+                            </div>
+                            <div class="book-row ask">
+                                <div class="book-depth ask" style="width: 40%"></div>
+                                <span>68,763.20</span>
+                                <span>0.452</span>
+                            </div>
+                            <div class="book-row ask">
+                                <div class="book-depth ask" style="width: 60%"></div>
+                                <span>68,764.50</span>
+                                <span>0.891</span>
+                            </div>
+                            <div class="book-row ask">
+                                <div class="book-depth ask" style="width: 25%"></div>
+                                <span>68,765.00</span>
+                                <span>0.234</span>
+                            </div>
+                            <div class="book-row ask">
+                                <div class="book-depth ask" style="width: 80%"></div>
+                                <span>68,766.80</span>
+                                <span>1.452</span>
+                            </div>
+                            <div class="book-row ask">
+                                <div class="book-depth ask" style="width: 35%"></div>
+                                <span>68,768.10</span>
+                                <span>0.389</span>
+                            </div>
+                        </div>
+                        <div class="book-side">
+                            <div class="book-header">
+                                <span>Price</span>
+                                <span>Size</span>
+                            </div>
+                            <div class="book-row bid">
+                                <div class="book-depth bid" style="width: 50%"></div>
+                                <span>68,740.50</span>
+                                <span>0.623</span>
+                            </div>
+                            <div class="book-row bid">
+                                <div class="book-depth bid" style="width: 70%"></div>
+                                <span>68,739.20</span>
+                                <span>1.234</span>
+                            </div>
+                            <div class="book-row bid">
+                                <div class="book-depth bid" style="width: 30%"></div>
+                                <span>68,738.80</span>
+                                <span>0.456</span>
+                            </div>
+                            <div class="book-row bid">
+                                <div class="book-depth bid" style="width: 90%"></div>
+                                <span>68,737.50</span>
+                                <span>1.892</span>
+                            </div>
+                            <div class="book-row bid">
+                                <div class="book-depth bid" style="width: 45%"></div>
+                                <span>68,736.20</span>
+                                <span>0.567</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-title">Recent Trades</div>
+                    <table class="trades-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Price</th>
+                                <th>Size</th>
+                                <th>Side</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>09:55:42</td>
+                                <td>$68,740.99</td>
+                                <td>0.234</td>
+                                <td class="trade-buy">Buy</td>
+                            </tr>
+                            <tr>
+                                <td>09:55:38</td>
+                                <td>$68,741.20</td>
+                                <td>0.892</td>
+                                <td class="trade-sell">Sell</td>
+                            </tr>
+                            <tr>
+                                <td>09:55:35</td>
+                                <td>$68,741.50</td>
+                                <td>0.156</td>
+                                <td class="trade-buy">Buy</td>
+                            </tr>
+                            <tr>
+                                <td>09:55:31</td>
+                                <td>$68,742.10</td>
+                                <td>1.234</td>
+                                <td class="trade-sell">Sell</td>
+                            </tr>
+                            <tr>
+                                <td>09:55:28</td>
+                                <td>$68,741.80</td>
+                                <td>0.456</td>
+                                <td class="trade-buy">Buy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Sample candlestick data - would be replaced with real data
+        const data = [
+            { x: ['2026-03-22 08:00', '2026-03-22 09:00', '2026-03-22 10:00'], 
+              open: [69500, 69200, 68740], 
+              high: [69800, 69500, 69000], 
+              low: [69000, 68800, 68500], 
+              close: [69200, 68740, 68740] }
+        ];
+        
+        const trace = {
+            x: data[0].x,
+            open: data[0].open,
+            high: data[0].high,
+            low: data[0].low,
+            close: data[0].close,
+            type: 'candlestick',
+            increasing: { line: { color: '#26a69a' } },
+            decreasing: { line: { color: '#ef5350' } }
+        };
+        
+        const layout = {
+            paper_bgcolor: 'transparent',
+            plot_bgcolor: 'transparent',
+            xaxis: { 
+                gridcolor: '#333',
+                tickfont: { color: '#888' }
+            },
+            yaxis: { 
+                gridcolor: '#333',
+                tickfont: { color: '#888' },
+                side: 'right'
+            },
+            margin: { l: 50, r: 50, t: 20, b: 30 },
+            showlegend: false,
+            dragmode: 'pan'
+        };
+        
+        const config = {
+            responsive: true,
+            displayModeBar: false,
+            scrollZoom: true
+        };
+        
+        Plotly.newPlot('chart', [trace], layout, config);
+    </script>
+</body>
+</html>

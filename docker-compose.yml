@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+ aether:
+   build: .
+   container_name: aether-trader
+   restart: unless-stopped
+   volumes:
+     - ./data:/root/.openclaw/workspace/Aether-Trader/data
+     - ./logs:/root/.openclaw/workspace/Aether-Trader/logs
+     - ./browser_data:/root/.openclaw/workspace/pro-trader/browser_data
+     - ./models:/root/.openclaw/workspace/pro-trader/models
+   ports:
+     - "5000:5000"

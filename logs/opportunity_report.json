@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-03-22T19:41:37.741666",
+  "opportunities": [
+    {
+      "area": "upwork_trends",
+      "findings": [
+        {
+          "skill": "Python Automation",
+          "demand": "high",
+          "rate": "$50-100/hr"
+        },
+        {
+          "skill": "Notion Setup",
+          "demand": "medium",
+          "rate": "$30-60/hr"
+        },
+        {
+          "skill": "Trading Bot Dev",
+          "demand": "low",
+          "rate": "$100-200/hr"
+        }
+      ],
+      "actionable": "Can build automation scripts for clients",
+      "effort": "medium",
+      "potential_monthly": "$2000-5000"
+    },
+    {
+      "area": "micro_saas_ideas",
+      "findings": [
+        {
+          "idea": "Notion Widget Dashboard",
+          "difficulty": "medium",
+          "market": "creators"
+        },
+        {
+          "idea": "Trading Alert Service",
+          "difficulty": "low",
+          "market": "traders"
+        },
+        {
+          "idea": "Content Calendar Automation",
+          "difficulty": "medium",
+          "market": "marketers"
+        }
+      ],
+      "actionable": "Trading alerts easiest to build with existing infra",
+      "effort": "low",
+      "potential_monthly": "$500-2000"
+    },
+    {
+      "area": "affiliate_niches",
+      "findings": [
+        {
+          "niche": "Notion Templates",
+          "commission": "30-50%",
+          "competition": "high"
+        },
+        {
+          "niche": "Trading Tools",
+          "commission": "20-40%",
+          "competition": "medium"
+        },
+        {
+          "niche": "AI Tools",
+          "commission": "20-30%",
+          "competition": "high"
+        }
+      ],
+      "actionable": "Review trading tools with affiliate links",
+      "effort": "low",
+      "potential_monthly": "$500-1500"
+    },
+    {
+      "area": "flipping_deals",
+      "findings": [
+        {
+          "category": "Domain Names",
+          "roi": "100-500%",
+          "time": "medium"
+        },
+        {
+          "category": "Notion Templates",
+          "roi": "50-200%",
+          "time": "low"
+        },
+        {
+          "category": "Digital Products",
+          "roi": "90%+",
+          "time": "low"
+        }
+      ],
+      "actionable": "Buy undervalued Notion templates, resell",
+      "effort": "low",
+      "potential_monthly": "$300-1000"
+    }
+  ],
+  "total_found": 4
+}

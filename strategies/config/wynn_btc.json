@@ -1,0 +1,30 @@
+{
+  "name": "Wynn_BTC",
+  "type": "breakout",
+  "symbol": "BTC",
+  "timeframe": "1h",
+  "parameters": {
+    "lookback": 20,
+    "volume_multiplier": 1.5
+  },
+  "risk_management": {
+    "risk_per_trade": 0.02,
+    "stop_loss_breakdown": 0.02,
+    "take_profit_multiple": 3.0
+  },
+  "entry_conditions": [
+    {
+      "type": "price_breakout",
+      "lookback": 20,
+      "volume_confirmation": true,
+      "volume_multiplier": 1.5
+    }
+  ],
+  "exit_conditions": [
+    {
+      "type": "trailing_stop",
+      "atr_multiplier": 2.0
+    }
+  ],
+  "description": "Price breakout strategy with 20 period lookback"
+}

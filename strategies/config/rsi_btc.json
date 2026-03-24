@@ -1,0 +1,33 @@
+{
+  "name": "RSI_BTC",
+  "type": "rsi",
+  "symbol": "BTC",
+  "timeframe": "1h",
+  "parameters": {
+    "period": 14,
+    "oversold": 30,
+    "overbought": 70
+  },
+  "risk_management": {
+    "risk_per_trade": 0.02,
+    "stop_loss_percent": 0.05,
+    "take_profit_percent": 0.1
+  },
+  "entry_conditions": [
+    {
+      "type": "rsi_oversold",
+      "indicator": "rsi_14",
+      "threshold": 30,
+      "condition": "below"
+    }
+  ],
+  "exit_conditions": [
+    {
+      "type": "rsi_overbought",
+      "indicator": "rsi_14",
+      "threshold": 70,
+      "condition": "above"
+    }
+  ],
+  "description": "RSI mean reversion strategy with 14 period"
+}
